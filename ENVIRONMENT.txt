@@ -5,8 +5,8 @@ Threads: run_all.sh sets OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS 
 Paper: pdfTeX (TeX Live 2026) with lmodern, T1 fonts, tikz, hyperref, cleveref, booktabs and tabularx; no BibTeX.
 Release replay (12 December 2026): CPython 3.13.5 with the pinned packages, macOS on Apple silicon, one thread; sh run_all.sh,
 all five default outputs byte-identical to evidence/ (REPLAY_RECEIPT.md).
-CI: ubuntu-latest, CPython 3.13.5, packages installed from code/requirements.txt. The five default checks run from code/ and
-must exit 0. Their outputs are then compared with evidence/:
+CI: GitHub runner ubuntu-24.04 (setup-python has a CPython 3.13.5 build for it), packages from code/requirements.txt. The five
+default checks run from code/ and must exit 0. Their outputs are then compared with evidence/:
   check_profile, check_far_field, check_exponents and supplied_check use exact or mpmath arithmetic and must be byte-identical;
   check_flux uses NumPy floating point, so on another platform it must have the same lines and text, with every printed
   number within one unit of its last printed digit, except the two rounding-error diagnostics on its lines starting "A:
