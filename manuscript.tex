@@ -1,0 +1,1114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{123C50}
+\definecolor{accent}{HTML}{006A68}
+\definecolor{down}{HTML}{B75925}
+\usepackage[colorlinks=true,allcolors=accent]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Wall response and horizontal resolution in no-slip Rayleigh-Benard convection},pdfauthor={Anonymous}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Sop}{\mathcal S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dz}{\dd z}
+\newcommand{\dy}{\dd y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\Ra}{\mathrm{Ra}}
+\renewcommand{\Pr}{\mathrm{Pr}}
+\newcommand{\Nu}{\mathrm{Nu}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\title{\vspace{-7mm}\textbf{Wall response and horizontal resolution in\\ no-slip Rayleigh--B\'enard convection}\\[5pt]
+\large A finite-Prandtl heat-transport bound, a sharp logarithmic loss for\\ bounded temperature snapshots, and two relaxations of momentum}
+\author{Anonymous\quad{\small Version 0.1.0-candidate\quad DOI~\href{https://doi.org/10.5281/zenodo.25110764}{10.5281/zenodo.25110764}}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Rayleigh--B\'enard convection a fluid layer is heated from below; the Nusselt number $\Nu$ measures how much faster heat crosses the layer than by conduction alone, and a central open question is how fast $\Nu$ can grow with the Rayleigh number $\Ra$ at fixed Prandtl number $\Pr$. For a horizontally periodic layer between rigid isothermal plates we prove $\Nu\lesssim\Ra^{1/3}\log^{1/6}(2+\Ra)+(\Ra/\Pr)^{1/2}$ for $\Ra\ge1$, which sharpens the logarithms in the bound of Choffrut, Nobili and Otto. The proof sums a time-integrated Stokes response against the nonlinear force before using the kinetic energy inequality, and it locates the inertia that larger transport would need in thin layers at both walls. We then show that the square root of a logarithm is the exact loss in the associated elliptic flux estimate when the temperature is known only to be bounded. The extremal fields show that a uniform flux bound stated for arbitrary bounded temperatures in Seis (Comm.\ Math.\ Phys., 2026, Section~2.2) does not hold as quantified, and that Propositions~3.2 and~3.3 of Chanillo and Malchiodi (Invent.\ Math., 2025) fail as stated, already at the initial time of smooth solutions. The proofs of the final infinite-Prandtl Nusselt bounds in those papers therefore do not go through as written at those steps; the bounds themselves are neither proved nor refuted here. For a layered class of temperatures we show that the averaged heat balance restores a bounded flux. We also show that a power improvement on the exponent $1/2$ at fixed $\Pr$ is equivalent to a power saving in the net kinetic energy transfer across horizontal wavenumber $\Ra^{3/10}$; this is a reformulation, not a reduction. Finally, adapting branching flows of Kumar, we construct steady fields with $\Nu\asymp\Ra^{1/2}$ that satisfy the heat equation, the kinetic energy balance and every momentum test of horizontal frequency below a fixed fraction of $\Ra^{1/4}$. These tests hold because the flow has no modes in that range, and the untested momentum defect exceeds the viscous and buoyancy forces. The best proven upper exponent at fixed finite $\Pr$ remains $1/2$. AI-assisted; internally checked; not peer reviewed; not formalised.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+This section explains the problem for a reader outside the area, summarises what was known, and lists what is new.
+
+\paragraph{The physical problem.}
+A horizontal layer of fluid lies between two rigid plates; the lower plate is held hotter than the upper one. Warm fluid is lighter, so for strong enough heating the layer overturns and convects. Three dimensionless numbers describe the situation. The \emph{Rayleigh number} $\Ra$ measures the strength of the thermal driving against viscous and thermal dissipation. The \emph{Prandtl number} $\Pr$ is the ratio of the fluid's kinematic viscosity to its thermal diffusivity: about $0.7$ for air, about $7$ for water at room temperature, and very large for viscous media such as the Earth's mantle. The \emph{Nusselt number} $\Nu$ is the time-averaged vertical heat flux divided by the flux that pure conduction would carry; it equals one for a fluid at rest. The question studied here is how fast $\Nu$ can grow as $\Ra\to\infty$.
+
+\paragraph{Two predictions.}
+Malkus \cite{Malkus} and Howard \cite{Howard} argued that heat transport is limited by thin conductive boundary layers at the plates, whose thickness adjusts so that their own Rayleigh number stays near a critical value. This gives $\Nu\sim\Ra^{1/3}$, a law independent of the depth of the layer. Kraichnan \cite{Kraichnan} predicted that at extremely large $\Ra$ the boundary layers themselves become turbulent and $\Nu$ grows like $\Ra^{1/2}$, up to logarithms (the ``ultimate'' regime). Experiments and simulations at accessible Rayleigh numbers mostly report effective exponents close to $0.3$; see the review of Ahlers, Grossmann and Lohse \cite{AGL}. Whether and when the ultimate regime appears is debated.
+
+\paragraph{What is proved.}
+Rigorous upper bounds follow from the equations alone. Howard's variational approach \cite{Howard} and the background-field method of Constantin and Doering \cite{CD,DC} give $\Nu\lesssim\Ra^{1/2}$ for every Prandtl number; between no-slip plates no better power of $\Ra$ is known at fixed finite $\Pr$. When $\Pr=\infty$ the velocity is slaved to the temperature through the Stokes equations, and the bounds come close to $\Ra^{1/3}$: Constantin and Doering \cite{CD99} proved $\Ra^{1/3}\log^{2/3}\Ra$, Doering, Otto and Reznikoff \cite{DOR} $\Ra^{1/3}\log^{1/3}\Ra$, and Otto and Seis \cite{OS} $\Ra^{1/3}(\log\log\Ra)^{1/3}$, using the maximum principle for the temperature. Nobili and Otto \cite{NO} showed that the background-field method cannot do better than $\Ra^{1/3}\log^{1/15}\Ra$ at $\Pr=\infty$. The boundary condition matters: between stress-free plates in two dimensions, Whitehead and Doering \cite{WD} proved $\Nu\lesssim\Ra^{5/12}$ for every $\Pr$, and a 2026 preprint \cite{DJLW} reports $\Ra^{2/5}$ in that setting. Chanillo and Malchiodi \cite{CM} state the bound $\Nu\le C_0\Ra^{1/3}$ at $\Pr=\infty$. At finite $\Pr$, Wang \cite{Wang} showed that the Constantin--Doering infinite-Prandtl bound persists when $\Pr\gg\Ra$, and Choffrut, Nobili and Otto \cite{CNO} proved
+\[
+ \Nu\lesssim(\Ra\log\Ra)^{1/3}\ \text{ for }\Pr\gtrsim(\Ra\log\Ra)^{1/3},\qquad
+ \Nu\lesssim(\Ra\log\Ra/\Pr)^{1/2}\ \text{ otherwise}.
+\]
+Their method treats the inertial term $(u\cdot\nabla)u$ as a force in the time-dependent Stokes equations and controls its effect near the no-slip walls by a weighted maximal-regularity estimate.
+
+\paragraph{What this paper adds.}
+\begin{enumerate}
+\item \emph{A refined finite-Prandtl bound} (Theorem~\ref{thm:upper}): $\Nu\lesssim\Ra^{1/3}\log^{1/6}(2+\Ra)+(\Ra/\Pr)^{1/2}$ for $\Ra\ge1$. The improvement over \cite{CNO} is logarithmic: $\log^{1/3}$ becomes $\log^{1/6}$ in the first term, and the logarithm disappears from the second. The crossover moves to $\Pr\approx\Ra^{1/3}\log^{-1/3}\Ra$. At $\Pr=\infty$ the first term is weaker than the bounds of \cite{DOR,OS}, which use more of the dynamics. The tool is a pointwise-in-height bound on the time-integrated Stokes response of each band of horizontal frequencies (Lemma~\ref{lem:band}), summed against the nonlinear force before the energy inequality is used. Corollary~\ref{cor:necessary} says where inertia must act if $\Nu$ is to exceed $\Ra^{1/3}\log^{1/6}\Ra$: in layers at both walls of thickness about $\sqrt{\Ra}/\Nu^2$.
+\item \emph{A sharp loss for bounded temperatures} (Theorem~\ref{thm:snapshot}): if the temperature is known only to lie between $0$ and $1$, the flux carried by its Stokes response at distance $\delta$ from a wall can be as large as $\delta^2\sqrt{\log(1/\delta)}$, and no larger. That such static estimates lose logarithms was known \cite{CD99,DOR,OS}; what is new is the exact rate $\sqrt{\log}$ for the flux, with explicit extremal fields built from lacunary frequencies $5^j$ placed at heights $5^{-j}$. The construction is close to a lacunary example in an unrefereed report by Liu \cite{Liu} on a bilinear estimate in \cite{CM}. Corollary~\ref{cor:published} records the consequences for two published intermediate estimates, and Proposition~\ref{prop:layered} shows that the averaged heat balance removes the loss in a layered class of temperatures.
+\item \emph{A reformulation in terms of energy transfer} (Theorem~\ref{thm:cascade}): at fixed $\Pr$, $\Nu=O(\Ra^{1/2-\eps})$ for some $\eps>0$ if and only if the net kinetic energy transfer across horizontal wavenumber $\Ra^{3/10}$ is $O(\Ra^{3/2-\eta})$ for some $\eta>0$.
+\item \emph{A frequency-gap relaxation} (Theorem~\ref{thm:gap}): steady fields with $\Nu\asymp\Ra^{1/2}$ that satisfy the heat equation, the kinetic energy balance, and every momentum test of horizontal frequency below $\tau\Ra^{1/4}$, $0<\tau<1$. Kumar \cite{Kumar} had already obtained $\Nu\sim\Ra^{1/2}$ under the heat equation and kinetic balance alone. Here the tests are satisfied because the flow has no horizontal modes in the tested range, and we compute how large the untested momentum defect is.
+\item \emph{A restriction on fixed interior profiles} (Proposition~\ref{prop:bulk}).
+\end{enumerate}
+None of these results lowers the exponent $1/2$ at fixed finite $\Pr$, and none constructs a solution of the full equations with $\Nu$ above $\Ra^{1/3}$.
+
+\paragraph{How to read the paper.}
+\Cref{sec:setting} fixes the equations and notation, states Theorem~\ref{thm:upper}, and gives a claims table, a notation table and a figure placing the results among known bounds. \Cref{sec:kernel} proves the band response lemma, the technical core. \Cref{sec:bounds} proves Theorem~\ref{thm:upper} and Corollary~\ref{cor:necessary}. \Cref{sec:static} treats bounded temperature snapshots and their bearing on published estimates; it can be read after \cref{sec:setting} and the statement of Lemma~\ref{lem:band}. \Cref{sec:transfer,sec:gap,sec:interior} are independent of each other. \Cref{sec:limits} states the limits of the results, and a plain-English summary closes the paper. Appendix~\ref{app:checks} lists the computations used as checks.
+
+\paragraph{How the results were checked.}
+The research and drafting were carried out with AI assistance. The proofs were read by an AI reviewer and audited adversarially by a second AI model, and neither is peer review. Every published statement discussed in \cref{sec:published} was read at its published version. Independent scripts check the profile identities and the flux growth of the extremal fields, the per-mode constant of Lemma~\ref{lem:farfield}, a sampled time-domain version of Lemma~\ref{lem:band}, and the exponent bookkeeping; Appendix~\ref{app:checks} lists them. Numerical checks support the proofs and are not part of them. No part of the paper is formalised in a proof assistant.
+
+%======================================================================
+\section{Setting, main estimate, claims and notation}\label{sec:setting}
+%======================================================================
+
+This section fixes the equations, states the main upper bound, and collects the claims of the paper.
+
+\paragraph{Equations.}
+Use the layer depth as the unit of length and the thermal diffusion time as the unit of time. Write $R=\Ra$, $P=\Pr$, $N=\Nu$, $u=(v,w)$ for the velocity with vertical component $w$, and $e_z$ for the upward unit vector. On $\Omega=\T_L^m\times(0,1)$, $m\in\{1,2\}$, with horizontal period $L$, the Boussinesq equations read
+\begin{align}
+ P^{-1}(\partial_tu+u\cdot\nabla u)-\Delta u+\nabla p&=RT e_z,\qquad \diver u=0,\label{mom}\\
+ \partial_tT+u\cdot\nabla T&=\Delta T.\label{heat}
+\end{align}
+The velocity vanishes at both plates (no slip), $T=1$ at $z=0$ and $T=0$ at $z=1$, and all fields are periodic horizontally. Horizontal integrals use normalised measure. Write $\av{\cdot}_h$ for the horizontal average at a fixed time and height, and $\av{\cdot}_t$ for the horizontal average followed by the time average over $[0,t]$. Norms $\norm{\cdot}_2$ are $L^2$ norms over $\Omega$ for this normalised measure. Put
+\[
+ N_t=1+\int_0^1\av{wT}_t\dz,\qquad N=\Nu=\limsup_{t\to\infty}N_t .
+\]
+
+\paragraph{Solutions.}
+We take $0<P<\infty$, initial velocity $u_0$ of finite kinetic energy and initial temperature $0\le T_0\le1$. We use distributional solutions with the usual weak initial values and boundary traces: $u\in L^\infty_{\rm loc}L^2\cap L^2_{\rm loc}H^1_0$, $T-(1-z)\in L^2_{\rm loc}H^1_0$, the maximum principle $0\le T\le1$, and the kinetic energy inequality
+\begin{equation}
+ E_t:=\int_0^1\av{|\nabla u|^2}_t\dz
+ \le R(N_t-1)+\frac{\norm{u_0}_2^2-\norm{u(t)}_2^2}{2Pt}
+ \label{energy}
+\end{equation}
+for almost every $t>0$. This is the class of Leray-type solutions used in \cite{CNO}; such solutions exist for these data by the Galerkin method, as Leray's solutions do for the Navier--Stokes equations. Once the final kinetic energy is dropped from \eqref{energy}, bounds on time integrals extend to every $t>0$ by continuity. We write $A\lesssim B$ for $A\le CB$ with a constant $C$, and $A\asymp B$ when both $A\lesssim B$ and $B\lesssim A$.
+
+\begin{theorem}[Finite Prandtl number]\label{thm:upper}
+There is a constant $C$ depending only on $m$ such that every solution as above with $R\ge1$ satisfies
+\begin{equation}
+ N\le C\min\left\{\sqrt R,\ R^{1/3}\log^{1/6}(2+R)+\sqrt{R/P}\right\}.
+ \label{upper}
+\end{equation}
+\end{theorem}
+
+The square-root bound is classical \cite{CD,DC}. Choffrut, Nobili and Otto \cite[Theorem~1]{CNO} obtain the terms $(R\log R)^{1/3}$ and $(R\log R/P)^{1/2}$. In \eqref{upper} the two terms of the sum balance at $P=R^{1/3}\log^{-1/3}(2+R)$; this lowers the crossover scale, which still diverges with $R$. For example $P=R^\beta$ with $0<\beta<1/3$ gives $N\lesssim R^{(1-\beta)/2}$. At constant $P$ none of these bounds has an exponent below $1/2$. \Cref{fig:landscape} places the result among the known bounds.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=10cm,y=18cm,font=\small]
+ \fill[ink!8] (0,.28) rectangle (1,.31);
+ \node[ink,anchor=west,font=\footnotesize] at (.56,.295) {typical effective exponents in experiments and simulations};
+ \draw[->,ink] (0,.25)--(1.06,.25) node[right] {$\beta$};
+ \draw[->,ink] (0,.25)--(0,.585) node[above] {exponent $\gamma$};
+ \foreach \x/\t in {0/0,.3333/{1/3},1/1}{\draw[ink] (\x,.25)--(\x,.245) node[below] {$\t$};}
+ \foreach \y/\t in {.3333/{1/3},.5/{1/2}}{\draw[ink] (0,\y)--(-.006,\y) node[left] {$\t$};}
+ \draw[ink!60,dashed,line width=.9pt] (0,.5)--(1,.5);
+ \node[ink,anchor=south west,font=\footnotesize] at (.40,.502) {$\Nu\lesssim\Ra^{1/2}$ for every $\Pr$ \cite{CD,DC}};
+ \draw[accent,line width=1.4pt] (0,.5)--(.3333,.3333)--(1,.3333);
+ \fill[accent] (.3333,.3333) circle (.6pt);
+ \node[accent,anchor=west,font=\footnotesize,align=left] at (.20,.465) {Theorem~\ref{thm:upper}: $\gamma=\max\{\tfrac13,\tfrac{1-\beta}2\}$};
+ \node[accent,anchor=south,font=\footnotesize,align=center] at (.67,.338) {$\Ra^{1/3}\log^{1/6}\Ra$ (here); $(\Ra\log\Ra)^{1/3}$ in \cite{CNO}};
+ \draw[ink,densely dotted,line width=.9pt] (0,.3333)--(.3333,.3333);
+ \node[ink,anchor=north west,font=\footnotesize,align=left] at (.005,.33) {Malkus--Howard\\ prediction $1/3$};
+ \fill[down] (0,.5) circle (.65pt);
+ \draw[down,->] (.07,.555)--(.008,.506);
+ \node[down,anchor=west,font=\footnotesize] at (.07,.557) {fixed $\Pr$: $1/2$ is attained only in relaxed problems (Theorem~\ref{thm:gap}, \cite{Kumar})};
+\end{tikzpicture}
+\caption{Exponents of upper bounds $\Nu\lesssim\Ra^\gamma$ as $\Ra\to\infty$ along $\Pr=\Ra^\beta$, logarithmic factors omitted. The solid line is Theorem~\ref{thm:upper}; the bound of \cite{CNO} has the same exponents with larger logarithms. At $\Pr=\infty$ sharper logarithms are known \cite{DOR,OS}. At fixed $\Pr$ ($\beta=0$) the best proven exponent is $1/2$; Theorem~\ref{thm:cascade} relates any improvement to energy transfer.}
+\label{fig:landscape}
+\end{figure}
+
+\paragraph{The idea.}
+The argument uses momentum \eqref{mom} in two ways. The kinetic energy inequality controls one global integral, the dissipation $E_t$. The equation also determines how a force at height $y$ produces vertical velocity at height $z$. The heat flux at the wall is controlled by the vertical velocity in a thin layer of thickness $\delta$, and the no-slip condition makes this velocity small near the plate. Section~\ref{sec:kernel} computes the response for each band of horizontal frequencies; it decays exponentially in $k|z-y|$ and vanishes quadratically at the wall. Section~\ref{sec:bounds} sums the bands. The buoyancy force contributes $R\delta^2$ times a logarithmic factor that counts bands, and \cref{sec:static} shows that this factor is exact for bounded temperatures. The inertial force contributes a term controlled by the dissipation through Hardy's inequality.
+
+\paragraph{Claims.}
+\Cref{tab:claims} lists every claim, where it is proved and how it was checked. ``Audited'' means read line by line by an AI reviewer and audited adversarially by a second AI model, which is not peer review.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.6cm}>{\raggedright}p{5.2cm}>{\raggedright}p{1.6cm}X@{}}
+\toprule
+Result & Statement & Where & How checked\\
+\midrule
+Theorem~\ref{thm:upper} & $\Nu\lesssim\Ra^{1/3}\log^{1/6}(2+\Ra)+(\Ra/\Pr)^{1/2}$, $\Ra\ge1$ & \cref{sec:bounds} & audited; exponent script\\
+Lemma~\ref{lem:band} & band response of the time-dependent Stokes problem in a measure norm & \cref{sec:kernel} & audited; sampled time-domain inversion\\
+Lemma~\ref{lem:rep} & weak solutions obey the band representation & \cref{sec:bounds} & audited\\
+Corollary~\ref{cor:necessary} & larger $\Nu$ needs inertia in wall layers & \cref{sec:bounds} & audited; exponent script\\
+Proposition~\ref{prop:scaling} & the inertial estimate is attained by an explicit family & \cref{sec:inertiatest} & audited\\
+Theorem~\ref{thm:snapshot} & exact loss $\delta^2\sqrt{\log(1/\delta)}$ for bounded snapshots & \cref{sec:static} & audited; independent numerics of the extremal fields\\
+Corollary~\ref{cor:published} & two published intermediate estimates fail as quantified & \cref{sec:published} & audited; sources read at published versions; exact identity checked\\
+Lemma~\ref{lem:farfield}, Proposition~\ref{prop:layered} & averaged heat balance bounds the flux in a layered class & \cref{sec:layered} & audited; per-mode constant sampled\\
+Theorem~\ref{thm:cascade} & power improvement $\iff$ power saving in energy transfer at $\Ra^{3/10}$ (a reformulation) & \cref{sec:transfer} & audited; exponent script\\
+Theorem~\ref{thm:gap}, Lemma~\ref{lem:gap} & $\Nu\asymp\Ra^{1/2}$ with momentum tested below $\tau\Ra^{1/4}$ (relaxed problem) & \cref{sec:gap} & audited; exponent script\\
+Proposition~\ref{prop:bulk} & a fixed interior profile forces $\Nu\lesssim1+d$ & \cref{sec:interior} & audited\\
+\bottomrule
+\end{tabularx}
+\caption{Claims. All are proved in full in the sections listed; none is formalised.}
+\label{tab:claims}
+\end{table}
+
+\paragraph{Dependencies.}
+Theorem~\ref{thm:upper} and Corollary~\ref{cor:necessary} rest on Lemmas~\ref{lem:band} and~\ref{lem:rep}. Theorem~\ref{thm:snapshot} uses only the static case of Lemma~\ref{lem:band}. Corollary~\ref{cor:published} and Proposition~\ref{prop:layered} rest on Theorem~\ref{thm:snapshot} and Lemma~\ref{lem:farfield}. Theorem~\ref{thm:cascade} uses the layer inequality \eqref{layer} and the low-frequency bound \eqref{low} of \cref{sec:bounds}. Theorem~\ref{thm:gap} and Proposition~\ref{prop:bulk} use only the setting and \eqref{layer}.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.0cm}X@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$R,P,N$ & Rayleigh, Prandtl and Nusselt numbers ($\Ra,\Pr,\Nu$)\\
+$\Omega=\T_L^m\times(0,1)$ & periodic layer of unit depth; $m\in\{1,2\}$ horizontal dimensions, period $L$\\
+$u=(v,w)$, $T$, $\theta$ & velocity (horizontal, vertical), temperature, $\theta=T-\av T_h$\\
+$\av\cdot_h$, $\av\cdot_t$ & horizontal average; horizontal and time average over $[0,t]$\\
+$N_t$, $E_t$, $D_t$ & finite-time Nusselt number, kinetic and thermal dissipation \eqref{energy}, \eqref{scalar}\\
+$\xi$, $k$, $B_k$ & horizontal angular frequency; band frequency; smooth band cutoff\\
+$\M$ & finite measures on $[0,\infty)$ (time kernels), total-variation norm\\
+$\delta$, $K$ & wall-layer thickness; horizontal frequency cutoff\\
+$F=(u\cdot\nabla)u$ & inertial (advective) force\\
+$\Sop$ & static clamped Stokes map $\theta\mapsto w$, \eqref{static}\\
+$H$, $J$ & depth in units of $\Ra^{-1/3}$ (\cref{sec:published,sec:layered}); flux in those units\\
+$\lambda_j$, $g$ & lacunary frequencies $5^j$ (or $\beta 5^{j-1}$); $g=\sum_j\cos(\lambda_jx_1)$\\
+$\Pi_t(K)$, $\Pi^+(K)$ & net kinetic energy transfer out of modes $|\xi|\le K$ \eqref{pi}\\
+$\mathcal D$, $\norm{\mathcal D}_{-1,*}$, $\norm{\mathcal D}_{0,*}$ & momentum defect and its dual norms (\cref{sec:gap})\\
+\bottomrule
+\end{tabularx}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}
+
+%======================================================================
+\section{A time-integrated wall response}\label{sec:kernel}
+%======================================================================
+
+This section proves the estimate on which everything else rests: how a force applied at one height produces vertical velocity at another, for one band of horizontal frequencies.
+
+Consider the linear Stokes problem
+\[
+  \partial_t U-\Delta U+\nabla p=f,\qquad\diver U=0,
+  \qquad U|_{z=0,1}=0,\quad U|_{t=0}=0,
+\]
+with horizontally periodic data, and let $W=U_z$ be the vertical component. A smooth horizontal Fourier cutoff $B_k$ has symbol $\chi(\xi/k)$, where $\chi$ is smooth and supported in $1/2\le|\xi|\le2$ and $\xi$ is the horizontal angular frequency. The response of $B_kW$ to $f$ is a causal convolution in time and in horizontal position. Spatial kernel norms below use the convolution convention for normalised measure, so that convolution with a kernel of norm $c$ has operator norm at most $c$ on every $L^p$.
+
+\begin{lemma}[Band response]\label{lem:band}
+There are $k_0,c,C>0$, independent of the period $L$, such that for $k\ge k_0$ the kernel $\mathcal K_k(z,y)$ from the force $f$ at height $y$ to $B_kW$ at height $z$ satisfies
+\begin{equation}
+ \norm{\mathcal K_k(z,y)}_{L^1_x\M_t}
+ \le C k^{-1}\min\{(kz)^2,1\}\,\ee^{-ck|z-y|}.
+ \label{kernel}
+\end{equation}
+Here $\M$ is the convolution algebra of finite complex measures on $[0,\infty)$ with the total-variation norm. The estimate also holds with $z$ replaced by $1-z$ inside the minimum. Constants may depend on finitely many seminorms of $\chi$.
+\end{lemma}
+
+In words: a force at height $y$ in band $k$ is felt at height $z$ only within a few multiples of $1/k$, and close to a wall the response vanishes like the square of the distance, as the two no-slip conditions on $W$ require. Time integration costs nothing: the bound holds for the total variation of the time kernel.
+
+\begin{proof}
+\emph{Step 1: rescaling and the factorised equation.}
+Rescale space by $k$ and time by $k^2$. The interval becomes $(0,H)$ with $H=k$, the frequency is $\eta=\xi/k$, and $a=|\eta|\in[1/2,2]$. In this proof $z,y$ denote the rescaled heights. Take the Laplace transform in time with parameter $s>0$, put $b=\sqrt{a^2+s}$, and $A_d=d^2-\partial_z^2$. Elimination of the pressure gives
+\begin{equation}
+ A_b q=a^2 f_z+i\eta\cdot\partial_z f_h,\qquad q=A_a W,\qquad
+ W=W'=0\quad(z=0,H).
+ \label{factor}
+\end{equation}
+Subscripts $h,z$ on $f$ denote its horizontal and vertical components, and primes denote height derivatives. We suppress the transforms from the notation. A function of $s$ is said to have \emph{measure norm} at most $c$ if it is the Laplace transform of a measure in $\M$ of total variation at most $c$; products correspond to convolutions, and norms are submultiplicative.
+
+\emph{Step 2: basic measure estimates.}
+For $d\ge0$, $\ee^{-bd}$ is the transform of a positive measure of mass $\ee^{-ad}$. Indeed for $d>0$ its inverse transform is
+\[
+ \frac{d}{2\sqrt\pi\,t^{3/2}}\exp\bigl(-d^2/(4t)-a^2t\bigr)\dd t,
+\]
+by the Gaussian integral, and at $d=0$ it is the unit atom. Also $b^{-1}=\int_0^\infty\ee^{-br}\dd r$ has norm at most $1/a$. We use the divided difference
+\[
+ D_d=\frac{\ee^{-ad}-\ee^{-bd}}{b-a}
+     =\int_0^d\ee^{-a(d-r)-br}\dd r .
+\]
+Both $D_d$ and $\ee^{-bd}$, and their $\eta$-derivatives through order four, have measure norm at most $C\ee^{-cd}$. Indeed $\partial_{\eta_i} b=\eta_i/b$, and further derivatives are sums of polynomials bounded on the annulus times negative powers of $b$. Differentiating the formulas costs only polynomial factors in $1+d$, which are absorbed by reducing the exponential rate. These differentiations hold in total variation, as one also sees by differentiating the density. Throughout, an estimate in measure norm includes the same estimate for these derivatives, possibly with a smaller $c$.
+
+\emph{Step 3: the two harmonic moments.}
+Let $G_b$ be the Dirichlet inverse kernel of $A_b$ on $(0,H)$ and write
+\[
+ p_0^d(z)=\frac{\sinh(d(H-z))}{\sinh(dH)},\qquad p_1^d(z)=p_0^d(H-z).
+\]
+Since $W=G_a q$, the two inward normal derivatives of $W$ vanish exactly when $\int_0^H p_i^a q\dz=0$ for $i=0,1$. Write
+\[
+ q=q_D+\sum_{j=0}^1 p_j^b g_j,\qquad
+ q_D(z)=\int_0^H\left[a^2G_b(z,y)f_z(y)-i\eta\cdot f_h(y)\,\partial_yG_b(z,y)\right]\dy.
+\]
+With $M_{ij}=\int_0^H p_i^a p_j^b\dz$ the coefficients solve
+\begin{equation}
+ (a+b)Mg=-(a+b)\left(\int_0^H p_i^a q_D\dz\right)_{i=0,1}.
+ \label{M}
+\end{equation}
+The common factor $a+b$ is algebraic; we bound the products in \eqref{M} without estimating it separately. Integration by parts gives a matrix with equal diagonal and equal off-diagonal entries,
+\begin{equation}
+ [(a+b)M]_{00}=\frac{b\coth(bH)-a\coth(aH)}{b-a},\qquad
+ [(a+b)M]_{01}=\frac{a\csch(aH)-b\csch(bH)}{b-a}.
+ \label{entries}
+\end{equation}
+For $d>0$ one has $(b\ee^{-bd}-a\ee^{-ad})/(b-a)=\ee^{-bd}-aD_d$. Expanding $\coth x=1+2\sum_{n\ge1}\ee^{-2nx}$ and $\csch x=2\sum_{n\ge0}\ee^{-(2n+1)x}$ shows that $(a+b)M-\id$ has measure norm $O(\ee^{-cH})$. For $H\ge k_0$ a Neumann series gives $[(a+b)M]^{-1}=\id+O(\ee^{-cH})$. (For the derivatives one uses the submultiplicative norm given by the sum over multi-indices of the norms of the derivatives divided by the factorials.)
+
+For the right side of \eqref{M}, symmetry and the Dirichlet problem give
+\begin{equation}
+ (a+b)\int_0^H p_i^a(z)G_b(z,y)\dz=\frac{p_i^a(y)-p_i^b(y)}{b-a},
+ \label{rhs}
+\end{equation}
+because $A_b(p_i^a-p_i^b)=(b^2-a^2)p_i^a$ and the difference vanishes at both ends. For $i=0$ the right side equals $\sum_{n\ge0}(D_{y+2nH}-D_{2H-y+2nH})$, and its first $y$-derivative has the same exponential bound by the identity used after \eqref{entries}. Thus both components of the force enter row $i$ through kernels bounded by $C\ee^{-c\,d_i(y)}$, where $d_0(y)=y$ and $d_1(y)=H-y$. The exponentially small off-diagonal part of the inverse preserves these bounds. Also $p_i^b(z)$ is bounded by $C\ee^{-c\,d_i(z)}$, by its image series.
+
+\emph{Step 4: from $q$ to the vertical velocity.}
+The Dirichlet kernel is
+\[
+ G_b(z,y)=\sum_{n\in\mathbb Z}
+ \frac{\ee^{-b|z-y+2nH|}-\ee^{-b|z+y+2nH|}}{2b}.
+\]
+It and its first $y$-derivative have measure norm at most $C\ee^{-c|z-y|}$ (the derivative almost everywhere): the factor $b$ produced by differentiation cancels the denominator. Combining the images and the two moment corrections gives this bound for the whole kernel from $f$ to $q$. Applying $G_a$, a convolution of exponentials, gives it for $W$. Since $W''=a^2W-q$, it holds for $W''$ as well. For $0<z\le1$, integrating twice from $0$ and using the two zero traces gives the extra factor $z^2$, after a change of constant. The same argument applies at $z=H$.
+
+\emph{Step 5: horizontal inversion.}
+Multiply by $\chi$ and invert the horizontal Fourier transform on $\R^m$. Two applications of $1-\Delta_\eta$ bound the measure norm of the kernel at horizontal position $x$ by a constant times $(1+|x|^2)^{-2}$ times the height bound of Step~4. The image series and integral formulas give measurable kernels, so the estimate follows by total variation and Fubini. Periodisation does not increase the convolution norm. Returning to the original variables contributes $k^{-2}$ from the force and $k$ from the height integral, and dilation of a time measure preserves its total mass. This proves \eqref{kernel}.
+\end{proof}
+
+Replacing $\partial_t$ by $P^{-1}\partial_t$ dilates the time kernel without changing \eqref{kernel}. The same bound holds for the static Stokes map, whose kernel is the total mass of the time kernel ($s\downarrow0$ in the rescaled formulas). It also holds in the half-space $\{z>0\}$: the proof applies with the images and the second moment removed.
+
+%======================================================================
+\section{Summing the force contributions}\label{sec:bounds}
+%======================================================================
+
+This section proves Theorem~\ref{thm:upper} and locates the inertia that larger transport would require.
+
+\subsection{Flux, wall layers and long-time averages}
+By vertical Poincar\'e, $|N_t-1|\le C E_t^{1/2}$, so \eqref{energy} gives bounded time averages for large $t$, and $N\ge1$. The horizontal average of \eqref{heat} gives
+$\partial_z\av{wT-\partial_zT}_t=(\av{T_0}_h-\av{T(t)}_h)/t$.
+The local flux $\av{wT-\partial_zT}_t(z)$ therefore differs from its height average $N_t$ by at most $1/t$. Integrating over $(0,\delta)$ and using $0\le T\le1$ gives, for $0<\delta\le1$,
+\begin{equation}
+ N_t\le\delta^{-1}+\delta^{-1}\int_0^\delta\av{|w|}_t\dz+t^{-1}.
+ \label{layer}
+\end{equation}
+The same bound holds at the upper wall. This is the localisation of the Nusselt number near the boundary used in \cite{OS,CNO}. Since $\av{|w(z)|}_t\le\sqrt{zE_t}$, the choice $\delta=2/N$ for $N>2$ gives $N^3\lesssim\limsup E_t\le RN$, hence $N\lesssim\sqrt R$ for $R\ge1$.
+
+\begin{lemma}[Representation of weak solutions]\label{lem:rep}
+Fix $t>0$. On $[0,t]$ the vertical velocity of a solution as in \cref{sec:setting}, in each band $B_k$ with $k\ge k_0$, is the causal convolution of the kernel of Lemma~\ref{lem:band} (with $\partial_t$ replaced by $P^{-1}\partial_t$) against the force
+\[
+  RT e_z-P^{-1}F+P^{-1}u_0\,\delta_{t=0},\qquad F=(u\cdot\nabla)u,
+\]
+where the first two terms are restricted to $(0,t)$.
+\end{lemma}
+
+\begin{proof}
+Extend $u$ by zero to negative times. The bounds on $E_t$ and on $T$ make every term exponentially integrable after multiplication by $\ee^{-st}$, $s>0$; in particular $F\in L^1$ in space-time. Fix a nonzero horizontal frequency and work in the rescaled variables of Lemma~\ref{lem:band}. For $\varphi$ smooth and compactly supported in height, the test field with components $(-i\eta\varphi',a^2\varphi)$ at frequency $-\eta$ is solenoidal. Pairing the weak momentum equation with it, incompressibility turns the velocity pairing into $A_aW$ against $\varphi$, and the pressure drops out. Transforming the resulting scalar identity in time gives \eqref{factor}, including the initial atom. By incompressibility the transformed vertical velocity lies in $H^2$ in height, and the no-slip traces give both clamped conditions. The Dirichlet particular solution for $q$ is defined even for forces in $L^1$, by the bounded kernels of Lemma~\ref{lem:band}. The difference between $q$ and this particular solution solves the homogeneous second-order equation in distributions, so it is a combination of $p_0^b,p_1^b$, and the two moments fix its coefficients uniquely. Uniqueness of the Laplace transform identifies the time convolution. Causality allows the forces to be truncated to $[0,t]$ when estimating on that interval.
+\end{proof}
+
+\subsection{The estimate at a chosen horizontal cutoff}
+Take a radial smooth low-pass symbol $\phi$ with $0\le\phi\le1$, equal to one for $|\xi|\le1$ and zero for $|\xi|\ge2$. For $K\ge k_0$ split each field into the low part with symbol $\phi(\xi/K)$ and the bands $k=2^jK$, $j\ge0$, with $\chi(\eta)=\phi(\eta/2)-\phi(\eta)$. Lemma~\ref{lem:band} applies on this fixed annulus after a factor-two change in $k$, and the sum telescopes to the identity. Since $\partial_zw=-\diver_h v$ and $v=0$ at $z=0$, Parseval and vertical integration give
+\begin{equation}
+ \av{|w_{\rm low}(z)|}_t\le C K z^{3/2}\sqrt{E_t}.
+ \label{low}
+\end{equation}
+Indeed the time-horizontal root mean square of $v$ at height $y$ is at most $\sqrt{yE_t}$, and the low horizontal derivative costs at most $2K$.
+
+\emph{Buoyancy.} For the thermal force the $L^2$ convolution inequality in time and horizontal position, divided by $\sqrt t$, gives for the band response
+\[
+ \av{|W_{T,k}(z)|^2}_t^{1/2}
+ \le CR\int_0^1 k^{-1}\min\{(kz)^2,1\}\ee^{-ck|z-y|}\dy
+ \le CR\min\{z^2,k^{-2}\}.
+\]
+The horizontal Fourier supports of the bands overlap boundedly, so
+\begin{equation}
+ \av{\big|\textstyle\sum_k W_{T,k}(z)\big|}_t
+ \le CR z^2\sqrt{1+\log_+(1/(Kz))},
+ \label{thermal}
+\end{equation}
+where $\log_+x=\max\{0,\log x\}$. Only the bands with $K\le k\le1/z$ contribute to the count under the square root; above that frequency the squared bounds form a geometric series.
+
+\emph{Inertia.} For the nonlinear force, first sum the scalar majorants. For $0<z\le\delta$ and $K\delta\le B$ with $B$ fixed,
+\begin{equation}
+ \sum_{k=2^jK,\ j\ge0}k^{-1}\min\{(kz)^2,1\}\ee^{-ck|z-y|}
+ \le C_B\,\frac{\delta^2}{y+\delta}\,\ee^{-c'Ky}.
+ \label{sum}
+\end{equation}
+For $y\le2\delta$ drop the exponential and split the sum at $k=1/z$ to get $Cz\le C\delta$. For $y>2\delta$ use $|z-y|\ge y/2$ and sum $z^2 k\ee^{-cky/2}$, keeping half of the exponential at $k=K$. Thus, with
+\[
+ I_t(K,\delta)=\int_0^1\frac{\ee^{-c'Ky}}{y+\delta}\av{|F(y)|}_t\dy,
+\]
+the average absolute contribution of all inertial bands at heights $z\le\delta$ is at most $C_B\delta^2 I_t(K,\delta)/P$. The initial atom contributes at most $C_B\delta\norm{u_0}_2/(Pt)$. These estimates also show that the band sums converge in the averaged norms used. By Cauchy--Schwarz and the one-sided Hardy inequality,
+\begin{equation}
+ I_t(K,\delta)\le
+ \left(\int_0^1 y^{-2}\av{|u|^2}_t\dy\right)^{1/2}\sqrt{E_t}\le 2 E_t ,
+ \label{hardy}
+\end{equation}
+where the last step integrates $|u|^2/y^2$ by parts using $u(0)=0$.
+
+Average \eqref{thermal} over $(0,\delta)$ by putting $z=\delta r$ and using $\int_0^1 r^2\sqrt{1+|\log r|}\dd r<\infty$. Combining the three contributions in \eqref{layer} along a sequence $t_j\to\infty$ realising $N$ gives, with $I=\limsup_j I_{t_j}$, for $0<\delta\le1$, $K\ge k_0$ and $K\delta\le B$ (the constants depend on $m$, the fixed cutoff $\phi$ and $B$),
+\begin{equation}
+ N\le\frac1\delta+C K\delta^{3/2}\sqrt{RN}
+ +CR\delta^2\sqrt{1+\log_+(1/(K\delta))}
+ +C_B\delta^2 I(K,\delta)/P.
+ \label{master}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+It suffices to treat $N\ge4$. Set $\delta=4/N$ and $K=k_0$, increasing $k_0$ to at least one. By \eqref{hardy}, $I\le2RN$. One of the last three terms of \eqref{master} must be at least $N/4$. The three cases give respectively
+\[
+ N\lesssim R^{1/4},\qquad N^3\lesssim R\sqrt{1+\log N},
+ \qquad N^2\lesssim R/P .
+\]
+Inserting $N\lesssim\sqrt R$ into the logarithm proves \eqref{upper}.
+\end{proof}
+
+\subsection{Where the inertia must act}
+
+\begin{corollary}[Necessary inertia at both walls]\label{cor:necessary}
+There are positive constants $A,c,c_1$, independent of $P,R,L$, with the following property. Suppose $N\ge A R^{1/3}\log^{1/6}(2+R)$ and $R\ge1$. Let $d(z)$ be either $z$ or $1-z$. On every sequence of averaging times realising $N$,
+\begin{equation}
+ \liminf_{j\to\infty}\int_0^1
+ \frac{\exp(-cN^2d(z)/\sqrt R)}{d(z)+N^{-1}}\av{|F(z)|}_{t_j}\dz
+ \ \ge\ c_1 P N^3 .
+ \label{concentration}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Set $\delta=4/N$ and $K=\eps N^2/\sqrt R$. Fix $\eps>0$ so small that the low term in \eqref{master} is at most $N/4$; this is possible because $K\delta^{3/2}\sqrt{RN}=8\eps N$. Then choose $A$ so large that $K\ge k_0$ and the thermal term is at most $N/4$. The bound $N\lesssim\sqrt R$ gives $K\delta=4\eps N/\sqrt R\lesssim1$. Apply the finite-time inequalities along a subsequence realising the lower limit of the weighted force; the remaining term must supply at least $N/4$. Reflecting the kernel and using the upper-wall version of \eqref{layer} gives the statement for $d(z)=1-z$. Replacing $4/N$ by $1/N$ in the denominator only increases the integral.
+\end{proof}
+
+For example, fix $P$, let $R$ be large and suppose $N\ge b\sqrt R$ for a fixed $b>0$. Along averaging sequences realising $N$, each wall layer of thickness $C_{b,P}/\sqrt R$ must then contain a fixed fraction of the total dissipation $RN$. Indeed \eqref{hardy} bounds the part of \eqref{concentration} beyond that thickness by $2RN\exp(-cb^2C_{b,P})$ in the limit, and on the layer itself the Hardy argument uses only that layer's dissipation. More generally, an upper bound $O(R^{-\alpha}RN)$ for the integral in \eqref{concentration} at one wall, with $\alpha>0$, would give $N\lesssim R^{1/3}\log^{1/6}(2+R)+P^{-1/2}R^{(1-\alpha)/2}$. No such depletion follows from \eqref{hardy}.
+
+\subsection{A scaling test for the inertial estimate}\label{sec:inertiatest}
+The order of the inertial term in \eqref{sum}--\eqref{hardy} is attained by an explicit family of solenoidal fields, for the static Stokes response (the estimates of this section use the causal response; the static map is its total time integral).
+
+\begin{proposition}[Explicit extremal family]\label{prop:scaling}
+In two dimensions with horizontal period $2\pi$ there are smooth solenoidal fields $u_n$, $n>2$, vanishing near both plates, with $\norm{\nabla u_n}_2^2\asymp n$, such that the no-slip steady Stokes velocity $V_n$ forced by $(u_n\cdot\nabla)u_n$ satisfies, at $\delta=2/n$,
+\[
+ \delta^{-1}\int_0^\delta\av{|(V_n)_z|}_h\dz\ \gtrsim\ n^{-1}
+ \ \asymp\ \delta^2\norm{\nabla u_n}_2^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Take $\psi(X,Z)=\sin X\,f(Z)$ with $f$ a nonzero smooth bump supported in $1<Z<2$, and $U=(\psi_Z,-\psi_X)$. Write $G=(U\cdot\nabla)U$. Up to sign, its curl is $\sin X\cos X\,(f'f''-ff''')$, which is not identically zero: otherwise $f''/f$ would be constant where $f>0$, which is impossible for a bump. Hence there is a smooth test $\Phi=(\partial_Z\varphi,-\partial_X\varphi)$, supported in the same slab and at horizontal frequency two, with $\int G\cdot\Phi\ne0$. For integers $n>2$ put $u_n(x,z)=U(nx,nz)$; its dissipation is $C_f n$. The steady Stokes velocity $V_n$ forced by $(u_n\cdot\nabla)u_n$ equals $n^{-1}V(nx,nz)$, where $V$ solves the Stokes problem with period $2\pi$ on height $n$ with force $G$. Testing gives $\int V\cdot(-\Delta\Phi)=\int G\cdot\Phi$. Only frequency two contributes, so $\partial_X V_h=-\partial_Z V_z$ and integration by parts bound the left side by $C_\Phi\int_1^2\av{|V_z|}_h\dd Z$ (inverting $\partial_X$ on the two test frequencies). Scaling back gives the claim.
+\end{proof}
+
+So a uniform extra power of $\delta$ in the absolute inertial estimate would need more information about $u$ than its dissipation. The family does not satisfy the heat equation, and $V_n$ is not dynamically related to $u_n$.
+
+%======================================================================
+\section{Bounded temperature snapshots}\label{sec:static}
+%======================================================================
+
+This section shows that the logarithmic factor in \eqref{thermal} cannot be removed using only the bound $0\le T\le1$, explains what this means for two published estimates, and shows that the averaged heat balance removes the loss in a layered class.
+
+\subsection{The sharp loss}
+On $\T_L^2\times(0,1)$ let $\theta=T-\av{T}_h$ and define $\Sop\theta=W$ by
+\begin{equation}
+ \Delta^2 W=-\Delta_h\theta,\qquad W=\partial_z W=0\quad(z=0,1).
+ \label{static}
+\end{equation}
+This is the vertical velocity of the steady Stokes problem driven by buoyancy $\theta e_z$, that is, the infinite-Prandtl velocity in units where the buoyancy coefficient is one. Uniqueness follows by testing the homogeneous equation with $W$. In each horizontal Fourier mode of length $a>0$, \eqref{static} reads $(a^2-\partial_z^2)^2W_a=a^2\theta_a$; testing with $\overline W_a$ and integrating by parts twice gives $\int_0^1\av{\theta\,\Sop\theta}_h\dz\ge0$. In this subsection the supremum is over all smooth $T$ with $0\le T\le1$, $T=1$ at $z=0$ and $T=0$ at $z=1$; there is no evolution equation.
+
+\begin{theorem}[Exact loss for bounded snapshots]\label{thm:snapshot}
+As $\delta\downarrow0$, both quantities
+\[
+ \sup_T\av{\theta\,\Sop\theta}_h(\delta),\qquad
+ \sup_T\ \frac1\delta\int_0^\delta\av{\theta\,\Sop\theta}_h(z)\dz
+\]
+are comparable to $\delta^2\sqrt{\log(1/\delta)}$, with constants depending only on $L$. The same holds when $\av{\theta\Sop\theta}_h$ is replaced by $|\av{\theta\Sop\theta}_h|$ or by $\av{|\theta\Sop\theta|}_h$.
+\end{theorem}
+
+The extremal fields are drawn in \cref{fig:ladder}. A forcing layer at height about $5^{-j}$ with horizontal frequency $5^j$ produces, near the wall, a vertical velocity $z^2\cos(5^jx_1)$ of the same size for every $j$. With $J\approx\log_5(1/\delta)$ such layers the velocity at height $\delta$ is $\delta^2 g$ with $g=\sum_j\cos(5^jx_1)$, whose typical size is $\sqrt J$. A bounded temperature $\tanh g$ near the wall is aligned with this velocity and collects the flux $\delta^2\av{g\tanh g}_h\approx\delta^2\sqrt J$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[ink,line width=1pt] (0,0)--(6.6,0) node[right,font=\footnotesize] {wall $z=0$};
+ \draw[->,ink] (-.3,0)--(-.3,5.2) node[above,font=\footnotesize] {height (log scale)};
+ \foreach \j/\y/\f in {1/4.2/1,2/3.0/2,3/1.8/4}{
+   \fill[accent!14] (0,\y) rectangle (6.6,\y+.55);
+   \draw[accent,domain=0:6.6,samples=200,smooth] plot (\x,{\y+.275+.2*cos(\f*110*\x)});
+   \node[ink,anchor=west,font=\footnotesize,align=left] at (6.7,\y+.27) {layer $j=\j$: $D(\lambda_jy)\cos(\lambda_jx_1)$,\\ $y\in[1/\lambda_j,2/\lambda_j]$};
+ }
+ \node[ink] at (3.3,1.35) {$\vdots$};
+ \fill[down!18] (0,.25) rectangle (6.6,.8);
+ \node[ink,anchor=west,font=\footnotesize,align=left] at (6.7,.52) {probe $\rho(y/\delta)\tanh g(x)$\\ near $y\approx\delta$};
+ \draw[->,ink!70] (1.2,4.2)--(1.2,.85);
+ \draw[->,ink!70] (3.3,3.0)--(3.3,.85);
+ \draw[->,ink!70] (5.4,1.8)--(5.4,.85);
+ \node[ink,fill=white,font=\footnotesize,align=center] at (2.25,2.45) {each layer gives\\ $z^2\cos(\lambda_jx_1)$ at $z\le\delta$};
+\end{tikzpicture}
+\caption{The extremal fields of Theorem~\ref{thm:snapshot} (schematic; heights on a logarithmic scale). Disjoint forcing layers carry the lacunary frequencies $5^j$. Their responses add near the wall to $z^2 g(x)$ with $g=\sum_{j\le J}\cos(5^jx_1)$, and a bounded probe aligned with $g$ collects a flux of order $\delta^2\sqrt J$.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{proof}
+\emph{Upper bound.} The high-frequency part follows from the static version of \eqref{thermal} with $R=1$ and $K=k_0$: since $|\theta|\le1$,
+\[
+ |\av{\theta\,\Sop\theta}_h(z)|\le\av{|\theta\,\Sop\theta|}_h(z)\le\av{|\Sop\theta(z)|^2}_h^{1/2}\lesssim z^2\sqrt{1+\log(1/z)} .
+\]
+For the lower modes, of length $0<a<2k_0$, testing $(a^2-\partial_z^2)^2W_a=a^2\theta_a$ with $\overline W_a$ gives $\norm{W_a''}_2^2\le a^2\norm{\theta_a}_2\norm{W_a}_2\le Ca^2\norm{\theta_a}_2\norm{W_a''}_2$ by vertical Poincar\'e (norms on $(0,1)$); the equation then bounds $W_a''''$ in $L^2$, and one-dimensional Sobolev embedding gives $\norm{W_a''}_\infty\le C_{k_0}a^2\norm{\theta_a}_2$. The two clamped traces turn this into $|W_a(z)|\le C_{k_0}z^2\norm{\theta_a}_2$, and by Parseval the low part of $\Sop\theta$ satisfies $\av{|W_{\rm low}(z)|^2}_h^{1/2}\le C_{k_0}z^2\bigl(\int_0^1\av{\theta^2}_h\bigr)^{1/2}$, uniformly in $L$. The zero mode vanishes. Integrating over $(0,\delta)$ gives the upper bound for the layer average.
+
+\emph{A probe estimate.} Let $h$ have $|h|\le1$ and be supported in $0<y<2\delta$. We claim that for $0<z\le\delta$
+\begin{equation}
+ \norm{\Sop h(z)}_{L^2_x}\lesssim\delta^2 .
+ \label{probe}
+\end{equation}
+Decompose $h$ into the smooth dyadic bands $B_k$ of \cref{sec:bounds}, $k=2^jk_0$, plus a low part. By Young's inequality ($L^1*L^2\to L^2$) and Lemma~\ref{lem:band} in its static form,
+\[
+ \norm{B_k\Sop h(z)}_{L^2_x}\le\int_0^{2\delta}\norm{\mathcal K_k(z,y)}_{L^1_x}\dy
+ \le\begin{cases} Ck z^2\delta, & k\le1/\delta,\\ Ck^{-2}, & k>1/\delta,\end{cases}
+\]
+using $\min\{(kz)^2,1\}\le(kz)^2$ and $\int\ee^{-ck|z-y|}\dy\le 2/(ck)$ respectively. Summing the dyadic geometric series gives $Cz^2+C\delta^2\lesssim\delta^2$, and the low part contributes $O(z^2\sqrt\delta)$ by the argument for the lower modes. The triangle inequality over bands proves \eqref{probe}. The map $\Sop$ ignores the horizontal mean of $h$.
+
+\emph{Construction.} Let $\zeta$ be smooth, equal to one on $[0,1]$ and to zero on $[2,\infty)$, and set
+\[
+ B(r)=\zeta(r)\,r\sinh r,\qquad D(r)=(1-\partial_r^2)^2B(r).
+\]
+Since $(1-\partial_r^2)(r\sinh r)=-2\cosh r$ and $(1-\partial_r^2)^2(r\sinh r)=0$, $D$ is supported in $[1,2]$, and $B(0)=B'(0)=0$, $B''(0)=2$. Fix an integer $n_0\ge1$ with $\beta:=2\pi n_0/L>4$, put $\lambda_j=\beta5^{j-1}$ for $1\le j\le J$, where $J=1+\lfloor\log_5(1/(4\beta\delta))\rfloor$ so that $\lambda_J\delta\le1/4$, and set $g(x)=\sum_{j=1}^J\cos(\lambda_j x_1)$. (For $L=2\pi$ one may take $\lambda_j=5^j$.) The field
+\[
+ \theta_f(x,y)=\sum_{j=1}^J D(\lambda_j y)\cos(\lambda_j x_1)
+\]
+is bounded by $\sup|D|$, uniformly in $J$, because its forcing layers $[1/\lambda_j,2/\lambda_j]$ are disjoint. Each mode satisfies $(\lambda^2-\partial_z^2)^2[\lambda^{-2}B(\lambda z)]=\lambda^2D(\lambda z)$, the lower clamped conditions, and vanishes identically for $z\ge2/\lambda_1$, so both upper clamped conditions hold exactly. By uniqueness,
+\[
+ \Sop\theta_f(x,z)
+  =\sum_{j=1}^J\lambda_j^{-2}B(\lambda_j z)\cos(\lambda_j x_1)
+  =z^2\big(g(x)+O(1)\big),\qquad 0<z\le\delta,
+\]
+where the error is uniform because $\lambda_j^{-2}B(\lambda_jz)=z^2[1+O((\lambda_jz)^2)]$ for $\lambda_jz\le1/4$ and $\sum_j(\lambda_j\delta)^2\le\frac1{16}\sum_{i\ge0}25^{-i}$.
+
+Choose a smooth $\rho$ with $0\le\rho\le1$, supported in $(1/4,3/2)$ and equal to one on $[1/2,1]$, and set $h(x,y)=\rho(y/\delta)\tanh g(x)$. All $\lambda_j$ are odd multiples of $\beta$, so the translation $x_1\mapsto x_1+\pi/\beta$ changes the sign of $g$, and $h$ has zero horizontal mean. Put $\theta=\alpha(\theta_f+h)$ with a fixed $\alpha\in(0,1/(2\sup|D|+2)]$, so that $|\theta|\le1/2$. A smooth horizontal mean equal to $1/2$ on the supports of $\theta_f$ and $h$ and connecting to the two plate values outside them gives an admissible $T$; it may be taken constant near both plates.
+
+\emph{Lacunary moments.} Orthogonality gives $\av{g^2}_h=J/2$ and $\av{g^4}_h=3J/8+3J(J-1)/4$: in a signed sum of four of the frequencies that vanishes, the largest one must cancel against an equal frequency of opposite sign, because $5>3$, so only pairings contribute. H\"older's inequality gives
+$\av{|g|}_h\ge\av{g^2}_h^{3/2}/\av{g^4}_h^{1/2}\ge\sqrt{J/6}$, and $s\tanh s\ge|s|-1$ (since $2s/(\ee^{2s}+1)\le1$ for $s\ge0$) gives $\av{g\tanh g}_h\ge\sqrt{J/6}-1$.
+
+\emph{Lower bound.} The field $\theta_f$ vanishes for $y<1/\lambda_J$, in particular on the support of $h$, which lies below $3\delta/2<4\delta\le1/\lambda_J$. Hence for $z\le\delta$, by \eqref{probe} and Cauchy--Schwarz,
+\begin{equation}
+ \av{\theta\,\Sop\theta}_h(z)
+ \ge \alpha^2\rho(z/\delta)
+ \left[z^2\big(\sqrt{J/6}-C\big)-C\delta^2\right].
+ \label{snaplower}
+\end{equation}
+At $z=\delta$ this gives $\av{\theta\Sop\theta}_h(\delta)\ge\alpha^2\delta^2(\sqrt{J/6}-2C)$. For the signed layer average, integrate \eqref{snaplower}: the interval $[\delta/2,\delta]$, where $\rho=1$, contributes at least $\frac7{24}\delta^3\alpha^2(\sqrt{J/6}-C)$, and the error term contributes at least $-C\alpha^2\delta^3$ in total. Since $J\ge\log_5(1/\delta)-C_L$, both lower bounds are of order $\delta^2\sqrt{\log(1/\delta)}$. The signed lower bounds imply the versions with absolute values, and the upper bound covers all three.
+\end{proof}
+
+\subsection{Consequences for published estimates}\label{sec:published}
+Two papers on infinite-Prandtl convection use a uniform flux bound for arbitrary bounded temperatures near a wall. This subsection quotes the relevant statements and records what Theorem~\ref{thm:snapshot} implies for them. The paper \cite{CM} and Section~2 of \cite{Seis} work in units in which lengths are rescaled by $\Ra^{-1/3}$: the layer is $[0,\ell H)^2\times[0,H]$ with $H=\Ra^{1/3}$ and a fixed aspect ratio $\ell$ (written $L$ in \cite{CM}), the momentum equation is the Stokes equation, and the Nusselt number in these units is the flux, so $\Nu_{\rm phys}=\Ra^{1/3}\Nu$. In \cite{CM} the vertical velocity solves a clamped biharmonic problem driven by $\Delta_h\theta$. In \cite{Seis} the vertical velocity $w_\sigma$ satisfies Navier-slip conditions, and the clamped problem defines an auxiliary no-slip velocity $w_0$.
+
+\paragraph{The statements.}
+Seis \cite[Section~2.2]{Seis} considers $\theta$ with $\norm\theta_{L^\infty}\le1$ (equation (15) there) and the solution $w_0$ of $\Delta^2w_0=-\Delta_y\theta$ in $[0,L]^2\times[0,H]$ with $w_0=\partial_zw_0=0$ on $\{z=0,H\}$ (equations (17), (18) there), where brackets denote the horizontal and long-time average. The paper states that Chanillo and Malchiodi show that, for any such $\theta$ and $w_0$,
+\[
+ |\av{w_0\theta}|\lesssim1\quad\text{for any }z\in[0,1],
+\]
+provided $H$ is sufficiently large, and uses this to reduce the Nusselt bound to its estimate (19).
+
+Chanillo and Malchiodi \cite{CM} split $\theta=\theta_1+\theta_2$ into the parts below and above $x_3=H/2$ (their (33)) and let $\tilde w_1$ be the half-space response to $\theta_1$ (their (34)), with $P_{y_3}$ the Poisson kernel of the upper half-space. Their Proposition~3.2 states that there is $C_1$, independent of $H$ large, such that for any $x_3\in[0,1]$
+\[
+ \Bigl|\frac1{(HL)^2}\int_{[-HL/2,HL/2]^2}\!\!\dd x'\,\theta_1(x',x_3)\,x_3^2\int_{\{4x_3<y_3\le H/2\}}y_3\dd y_3\,\bigl((\Delta_hP_{y_3})*\theta_1^{y_3}\bigr)(x')\Bigr|\le C_1 ,
+\]
+where $\theta_1^{y_3}=\theta_1(\cdot,y_3)$. Their Proposition~3.3 states that there is $C$, independent of $H$ large, such that
+\[
+ \Bigl|\frac1{(HL)^2}\int_{[-HL/2,HL/2]^2}\theta_1(x',x_3)\,\tilde w_1(x',x_3)\dd x'\Bigr|\le C,\qquad x_3\in(0,1].
+\]
+Both are instantaneous statements (no time average), and their proofs use only the bound $|\theta|\le1$ (their (8)). In the proof of their Theorem~1.2, Proposition~3.3 together with their Proposition~4.1 is used to conclude that $\av{\theta w_1}$ is uniformly bounded for $x_3\in(0,1]$. (Their equation (9) has $+\Delta_h\theta$ on the right, whereas their physical equation (5) leads to $-\Delta_h\theta$ as in \eqref{static}; this sign does not affect any of the absolute values below.)
+
+\begin{corollary}[Published intermediate estimates]\label{cor:published}
+Fix $\ell>0$. For all sufficiently large $H$ there is a smooth temperature $T$ on $[0,\ell H)^2\times[0,H]$ with $0\le T\le1$, $T=1$ at $x_3=0$, $T=0$ at $x_3=H$, constant in $x_3$ near both plates and supported (as $\theta$) below $H/2$, such that, with $c>0$ independent of $H$:
+\begin{enumerate}
+\item[(a)] the clamped response $w_0$ satisfies $|\av{w_0\theta}_h(1)|\ge c\sqrt{\log H}$ and $\bigl|\int_0^1\av{w_0\theta}_h\dz\bigr|\ge c\sqrt{\log H}$; the same holds for the long-time average of the time-independent field;
+\item[(b)] the quantity bounded in \cite[Proposition~3.2]{CM}, at $x_3=1$, equals $2\alpha^2\av{g_H\tanh g_H}_h\ge2\alpha^2(\sqrt{J/6}-1)$, where $g_H(x')=\sum_j\cos(\lambda_jx_1/H)$ and $J\ge\log_5H-C_\ell$;
+\item[(c)] the quantity bounded in \cite[Proposition~3.3]{CM} satisfies $|\av{\theta_1\tilde w_1}_h(1)|\ge c\sqrt{\log H}$;
+\item[(d)] $T$ is the initial temperature of a smooth solution of the infinite-Prandtl Boussinesq system with these boundary conditions, and at time zero the quantities in (b) and (c) are those computed from $T$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Take the fields of Theorem~\ref{thm:snapshot} on the unit slab with period $\ell$ and $\delta=1/H$, and dilate all lengths by $H$: $\Theta_H(X,Z)=\theta(X/H,Z/H)$. Then $W_H(X,Z)=H^2\,\Sop\theta(X/H,Z/H)$ solves $\Delta^2W_H=-\Delta_h\Theta_H$ with clamped conditions at $Z=0,H$, and since horizontal averages are normalised, $\av{\Theta_HW_H}_h(Z)=H^2\av{\theta\Sop\theta}_h(Z/H)$. At $Z=1$ and on $(0,1)$ this gives (a) from Theorem~\ref{thm:snapshot}, since $J\ge\log_5H-C_\ell$; the field is independent of time, so long-time averages equal horizontal averages. The forcing layers lie in $Z\in[H/\lambda_j,2H/\lambda_j]\subset(0,H/2)$ because $\lambda_1=\beta>4$, so $\theta_1=\theta$.
+
+For (b): at height $y_3\ge4$ only the forcing layers are present, since the probe lies below $Z=3/2$. With $q_j=\lambda_j/H$, the Poisson multiplier is $\ee^{-|\xi|y_3}$, so
+\[
+ \begin{aligned}
+ \int_4^{H/2}y_3\,(\Delta_hP_{y_3}*\theta_1^{y_3})\dd y_3
+ &=-\alpha\sum_j\cos(q_jX_1)\int_4^{H/2}q_j^2y_3\ee^{-q_jy_3}D(q_jy_3)\dd y_3\\
+ &=-\alpha\sum_j\cos(q_jX_1)\int_1^2 r\ee^{-r}D(r)\dd r ,
+ \end{aligned}
+\]
+because $D(q_j\cdot)$ is supported in $[1/q_j,2/q_j]\subset[4,H/2]$ (here $4q_j\le4\lambda_J/H\le1$ and $q_jH/2=\lambda_j/2\ge2$). Integrating by parts four times, with $f(r)=r\ee^{-r}$ satisfying $(1-\partial_r^2)^2f=0$, $B=r\sinh r$ near $0$ and $B=0$ near $2$,
+\[
+ \int_0^\infty r\ee^{-r}D(r)\dd r=-\bigl[fB'''-f'B''+f''B'-f'''B-2fB'+2f'B\bigr]_{r=0}=-(0-1\cdot2+0)=2 .
+\]
+At $x_3=1$ the factor $x_3^2$ is one and $\theta_1(\cdot,1)=\alpha\tanh g_H$, because $\rho(1)=1$ and the forcing layers vanish below $Z=4$. The quantity in Proposition~3.2 is therefore $|-2\alpha^2\av{g_H\tanh g_H}_h|$, and the lacunary moments give the lower bound.
+
+For (c): $\tilde w_1$ is the half-space response to $\theta_1$ (with the opposite sign convention). The response to the forcing layers vanishes above $2H/\lambda_1<H/2$, so it is the same in the half-space as in the slab. The response to the probe is $O(1)$ at $Z=1$ in the half-space as well. Indeed, the half-space version of Lemma~\ref{lem:band} holds for every band $k>0$ with the same constants, because the half-space is invariant under dilation; summing the dyadic estimates of the proof of \eqref{probe} over all $k=2^j$, $j\in\mathbb Z$, needs no separate low-frequency part. Hence $|\av{\theta_1\tilde w_1}_h(1)|\ge\alpha^2(\sqrt{J/6}-C)-C$.
+
+For (d): $T$ is smooth, lies in $[0,1]$ and is constant near the plates, so it is a compatible initial datum, and standard parabolic theory gives a smooth local solution of the heat equation with the instantaneous Stokes velocity. At time zero the velocity is the Stokes response of $T$, which is the field used above.
+\end{proof}
+
+\paragraph{What follows and what does not.}
+\Cref{tab:published} summarises the status of each statement. The bound as stated in \cite[Section~2.2]{Seis} does not hold for arbitrary $\theta$ satisfying (15) there; Propositions~3.2 and~3.3 of \cite{CM} do not hold as stated, and they fail already at the initial time of smooth solutions. Consequently the step in the proof of \cite[Theorem~1.2]{CM} that invokes Proposition~3.3, and the reduction to (19) in \cite{Seis}, do not go through as written. Lemma~3.1 of \cite{CM} is consistent with these fields: it approximates the part of $\tilde w_1(x)$ forced from $4x_3<y_3\le H/2$ by one half of $x_3^2$ times the integral in Proposition~3.2, with an error $O(x_3^2)$. Here, at $x_3=1$, that integral is $-2\alpha g_H$ and the response is $-\alpha g_H+O(1)$ (in the sign convention of \cite{CM}), so the unbounded term sits in the principal integral. The fields of Corollary~\ref{cor:published} are snapshots; they need not satisfy the heat equation over time. We do not show that the Nusselt bounds \cite[Theorem~1.2, Corollary~1.3]{CM} or \cite[Theorems~1--3]{Seis} are false, and nothing here suggests that the physical scaling $\Nu_{\rm phys}\lesssim\Ra^{1/3}$ fails at infinite Prandtl number. The present argument does not decide whether a bound on $|\av{w_0\theta}(z)|$, $0\le z\le1$, uniform in $H$, holds for temperatures generated by the infinite-Prandtl evolution and averaged over long times. Proposition~\ref{prop:layered} below gives a partial answer in a restricted class. The bounds of Otto and Seis \cite{OS} and of Doering, Otto and Reznikoff \cite{DOR} do not pass through these estimates and are unaffected.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{4.2cm}>{\raggedright}p{4.6cm}X@{}}
+\toprule
+Statement & Effect of Corollary~\ref{cor:published} & Status\\
+\midrule
+\cite[\S2.2]{Seis}: $|\av{w_0\theta}|\lesssim1$ on $[0,1]$ for all $\theta$ with (15) & grows like $\sqrt{\log H}$ at $z=1$ and on average over $[0,1]$ & does not hold as quantified\\
+\cite[Proposition~3.2]{CM} & equals $2\alpha^2\av{g_H\tanh g_H}_h$ at $x_3=1$ & does not hold as stated\\
+\cite[Proposition~3.3]{CM} & $\ge c\sqrt{\log H}$ at $x_3=1$, at $t=0$ of a smooth solution & does not hold as stated\\
+\cite[Lemma~3.1]{CM} & consistent & not contradicted\\
+proof of \cite[Theorem~1.2]{CM}, step using Proposition~3.3 & premise fails & step does not go through as written\\
+\cite[Theorem~3]{Seis}, and the branches of \cite[Theorems~1--2]{Seis} obtained from it ($\sigma\lesssim\Ra^{-1/6}$, resp.\ $\sigma\lesssim H^{1/2}$) & proofs pass through (19) & statements not decided here\\
+\cite[Theorem~1.2, Corollary~1.3]{CM} & -- & not decided here\\
+\cite[Theorem~4]{Seis} (free-slip dominated case) and the branches of \cite[Theorems~1--2]{Seis} obtained from it & do not use the estimate & unaffected\\
+\bottomrule
+\end{tabularx}
+\caption{Status of the published statements discussed in \cref{sec:published}.}
+\label{tab:published}
+\end{table}
+
+\paragraph{Relation to Liu's report.}
+Liu \cite{Liu} describes a lacunary counterexample, with frequencies $5^j$ on disjoint intervals, to a bilinear estimate stated as Proposition~2.3 of \cite{CM}, and states explicitly that the main Nusselt bound of \cite{CM} is not claimed to be false. The report was listed with independent review pending when accessed. We credit it for the lacunary idea; the proofs above do not depend on it, use the clamped equation directly, and do not examine Proposition~2.3 of \cite{CM}.
+
+\subsection{What the averaged heat balance adds: a layered class}\label{sec:layered}
+The extremal fields carry deep forcing layers of large energy and no flux balance. This subsection shows that, for temperatures whose deep layers are separated in height and in horizontal frequency, the time-averaged heat balance alone restores a bounded flux. We work in the units of \cref{sec:published}, at infinite Prandtl number.
+
+\paragraph{Setting.}
+Let $\Omega_H=\T^2_{\Lambda}\times(0,H)$ with any period $\Lambda>0$ and $H\ge8$, and let $\Sop_H$ be the clamped map \eqref{static} on $\Omega_H$. Let $\mu$ be a probability measure on a set of times (for example normalised Lebesgue measure on $[0,t_1]$) and $T(t)$, $t\in\operatorname{supp}\mu$, a jointly measurable family of temperatures with $0\le T(t)\le1$, $\theta(t)=T(t)-\av{T(t)}_h$, and $w(t)=\Sop_H\theta(t)$. Write $\av{\cdot}$ for the horizontal average followed by the $\mu$-average, and assume that the mean profile $m(z)=\av T(z)$ is absolutely continuous on $[0,H]$ with $m(0)=1$ and $m(H)=0$. We assume the \emph{averaged heat balance}: there is a constant $J$ with
+\begin{equation}
+ \av{wT}(z)-m'(z)=J\qquad\text{for almost every }z\in(0,H).
+ \label{balance}
+\end{equation}
+For a solution of the infinite-Prandtl system and $\mu$ uniform on $[0,t_1]$, the left side of \eqref{balance} differs from its height average by at most $H/t_1$ (the argument of \cref{sec:bounds} in these units), and that average tends to the Nusselt number of \cite{CM,Seis} along suitable $t_1\to\infty$; the argument below tolerates such an error with the obvious changes. Condition \eqref{balance} is weaker than the heat equation: it keeps only the horizontally and time-averaged heat balance. (Absolute continuity of $m$ is needed: a sawtooth mean profile with $\theta=0$ satisfies the pointwise identity almost everywhere with arbitrarily large $J$.) For example, take a fixed smooth layered profile $\vartheta$ (defined below) with $\theta_0=0$ and compact support away from the plates, let $\mu$ be a point mass, $\theta=\varepsilon\vartheta$, and define $m$ by \eqref{balance} with $J$ chosen so that $m(H)=0$. For $\varepsilon$ small enough, depending on $\vartheta$, this gives $0\le T\le1$; such fields need not solve the heat equation.
+
+\paragraph{Layered class.}
+Say that the family is \emph{layered} with heights $4\le\ell_1<\ell_2<\dots<\ell_M$, $\ell_{i+1}\ge2\ell_i$, $2\ell_M\le H$, if for every $t$
+\[
+ \theta(t)=\theta_0(t)+\sum_{i=1}^M\theta_i(t),
+\]
+where $\theta_0(t)$ is supported in $0<z<2$, $\theta_i(t)$ is supported in $\ell_i\le z<2\ell_i$, and the horizontal Fourier support of $\theta_i(t)$ lies in a fixed symmetric set $F_i$, with $F_1,\dots,F_M$ pairwise disjoint. The frequencies of $\theta_0$ are unrestricted, and $\theta=0$ outside these layers. The snapshots of Corollary~\ref{cor:published}, regarded as time-independent families, are layered, with $\ell_i=H/\lambda_{J+1-i}$ (ratio $5$, $\ell_1\ge4$), $\theta_0$ the probe, and $F_i$ the symmetric pairs of frequencies $\pm(\lambda_{J+1-i}/H,0)$.
+
+\begin{lemma}[Far-field response]\label{lem:farfield}
+There is an absolute constant $C_F$ such that, if $\vartheta$ is supported in $z\ge\ell$ on $\Omega_H$ with $\ell\le H$, then for $0<z\le\ell/2$
+\[
+ \av{|\Sop_H\vartheta(z)|^2}_h\le C_F\,\frac{z^4}{\ell^3}\int_0^H\av{\vartheta\,\Sop_H\vartheta}_h\dd z .
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides decompose over horizontal Fourier modes, by Parseval, so it suffices to treat one mode of length $k>0$ with coefficient $W=W_k(z)$: $(k^2-\partial_z^2)^2W=k^2\vartheta_k$, $W=W'=0$ at $0$ and $H$. Put $\Phi=(W''-k^2W)/(2k)$. Two integrations by parts give $\int_0^H\vartheta_k\overline W=k^{-2}\norm{(k^2-\partial_z^2)W}^2=4\norm\Phi^2=:E_k$, norms in $L^2(0,H)$. From $W''-k^2W=2k\Phi$ and $W(0)=W'(0)=0$,
+\[
+ W(z)=2\int_0^z\sinh(k(z-s))\,\Phi(s)\dd s .
+\]
+The conditions $W(H)=W'(H)=0$ give $\int_0^H\ee^{\pm ks}\Phi\dd s=0$; we use only $\int_0^H\ee^{-ks}\Phi\dd s=0$. On $(0,\ell)$ we have $(k^2-\partial_z^2)\Phi=0$, so $\Phi=p\,\ee^{ks}+q\,\ee^{-ks}$ there. Write $\kappa=k\ell$. For $z\le\ell/2$, $W(z)$ depends only on $p,q$:
+\[
+ W(z)=\frac pk\bigl(x\ee^x-\sinh x\bigr)+\frac qk\bigl(\sinh x-x\ee^{-x}\bigr),\qquad x=kz,
+\]
+and both brackets are at most $x^2\ee^x$ for $x\ge0$ (each vanishes at $x=0$ and its derivative, $x\ee^x+\ee^x-\cosh x$ respectively $\cosh x-\ee^{-x}+x\ee^{-x}$, is at most $2x\ee^x+x^2\ee^x$).
+
+\emph{Case $\kappa\le1$.} On $(0,\ell)$, $\Phi$ lies in the span of $\cosh(\kappa s/\ell)$ and $\ell\sinh(\kappa s/\ell)/(\kappa)$, a two-dimensional space on which, after scaling $s=\ell t$, the supremum and $L^2$ norms are uniformly comparable for $\kappa\le1$. Hence $\sup_{(0,\ell)}|\Phi|\le C\ell^{-1/2}\norm\Phi$, and $|W(z)|\le2z\sinh(kz)\sup|\Phi|\le Cz^2k\ell^{-1/2}\norm\Phi\le Cz^2\ell^{-3/2}\norm\Phi$.
+
+\emph{Case $\kappa\ge1$.} In the basis $e_1=\ee^{k(s-\ell)}$, $e_2=\ee^{-ks}$ of the space on $(0,\ell)$, the Gram matrix has diagonal entries $(1-\ee^{-2\kappa})/(2k)$ and off-diagonal entry $\ell\ee^{-\kappa}$, so its smaller eigenvalue is $(1-\ee^{-2\kappa}-2\kappa\ee^{-\kappa})/(2k)\ge0.0644/k$ (the numerator increases in $\kappa$). Writing $\Phi=a e_1+qe_2$ on $(0,\ell)$, we get $|a|,|q|\le4\sqrt k\norm\Phi$ and $p=a\ee^{-\kappa}$. The moment condition gives
+\[
+ q\,\frac{1-\ee^{-2\kappa}}{2k}=-a\,\ell\ee^{-\kappa}-\int_\ell^H\ee^{-ks}\Phi\dd s,
+ \qquad\Bigl|\int_\ell^H\ee^{-ks}\Phi\Bigr|\le\frac{\ee^{-\kappa}}{\sqrt{2k}}\norm\Phi ,
+\]
+so $|q|\le C\sqrt k(1+\kappa)\ee^{-\kappa}\norm\Phi$, as $1-\ee^{-2\kappa}\ge1-\ee^{-2}$. With $|p|\le4\sqrt k\ee^{-\kappa}\norm\Phi$ and $\ee^{kz}\le\ee^{\kappa/2}$,
+\[
+ |W(z)|\le(|p|+|q|)\,kz^2\ee^{kz}\le Cz^2\ell^{-3/2}\kappa^{3/2}(1+\kappa)\ee^{-\kappa/2}\norm\Phi\le Cz^2\ell^{-3/2}\norm\Phi .
+\]
+In both cases $|W_k(z)|^2\le C_Fz^4\ell^{-3}E_k$; summing over modes proves the lemma.
+\end{proof}
+
+A numerical evaluation of the optimal constant in Lemma~\ref{lem:farfield}, sampled over $10^{-3}\le\kappa\le10^3$ and $10^{-6}\le z/\ell\le1/2$, gives about $1.11$ (Appendix~\ref{app:checks}); the proof does not use this value.
+
+\begin{proposition}[Flux bound in the layered class]\label{prop:layered}
+There is an absolute constant $C$ such that every layered family satisfying \eqref{balance} has $J\le C$, independently of $H$, $\Lambda$, $M$ and the heights $\ell_i$. In physical units the corresponding flux satisfies $HJ\le C\Ra^{1/3}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Positivity of the flux.} Integrating \eqref{balance} over $(0,H)$ gives $HJ=1+\int\!\int_0^H\av{\theta\Sop_H\theta}_h\dz\dd\mu\ge1$, so $J>0$.
+
+\emph{Layer energies.} Put $E_i(t)=\int_0^H\av{\theta_i\Sop_H\theta_i}_h\dz\ge0$ and $\bar E_i=\int E_i\dd\mu$. Integrating \eqref{balance} over $(\ell_i,2\ell_i)$ and using $0\le m\le1$ gives $\int_{\ell_i}^{2\ell_i}\av{w\theta}\dz\le\ell_iJ+1$ (note $\av{wT}=\av{w\theta}$ because $\av w_h=0$). On $(\ell_i,2\ell_i)$ we have $\theta=\theta_i$, so this integral equals $\int\!\int_0^H\av{\theta_iw}_h\dz\dd\mu$. Since $\Sop_H$ acts mode by mode and the $F_j$ are disjoint, $\int_0^H\av{\theta_i\Sop_H\theta_j}_h=0$ for $j\ge1$, $j\ne i$. By symmetry of $\Sop_H$, $\int_0^H\av{\theta_i\Sop_H\theta_0}_h=\int_0^2\av{\theta_0\Sop_H\theta_i}_h$, and Lemma~\ref{lem:farfield} with $\ell=\ell_i\ge4$ gives
+\[
+ \Bigl|\int_0^2\av{\theta_0\Sop_H\theta_i}_h\dz\Bigr|\le\int_0^2\av{|\Sop_H\theta_i|^2}_h^{1/2}\dz\le\tfrac83\sqrt{C_F}\,\ell_i^{-3/2}E_i^{1/2}.
+\]
+Averaging in time with Cauchy--Schwarz, $\bar E_i\le\ell_iJ+1+c_0\bar E_i^{1/2}$ with $c_0=\sqrt{C_F}/3$, hence $\bar E_i\le2\ell_iJ+2+c_0^2$.
+
+\emph{Near-wall flux.} For $0<z\le1$, $\theta=\theta_0$, so $\av{w\theta}_h(z)=\av{\theta_0\Sop_H\theta_0}_h(z)+\sum_i\av{\theta_0\Sop_H\theta_i}_h(z)$. We claim $\av{|\Sop_H\theta_0(z)|^2}_h^{1/2}\le Cz^2\sqrt{1+\log(2/z)}$ for $0<z\le1$, uniformly in $H$ and $\Lambda$. Dilate to unit depth: heights become $\hat z=z/H$, the forcing is supported below $2/H$, $|\theta_0|\le1$, and $\Sop_H\theta_0(z)=H^2\,\Sop\hat\theta_0(\hat z)$. By Lemma~\ref{lem:band} in its static form, the band of unit-depth frequency $k\ge k_0$ contributes at most $Ck\hat z^2/H$ for $k\le H/2$, at most $C\hat z^2$ for $H/2<k\le1/\hat z$, and at most $Ck^{-2}$ for $k>1/\hat z$. After multiplication by $H^2$ these are $Ckz^2/H$, $Cz^2$ and $CH^2k^{-2}$: the first and last sum geometrically to $Cz^2$, and the middle range contains $O(1+\log(2/z))$ dyadic bands, which are combined in square sum because their Fourier supports overlap boundedly. The modes below $k_0$ contribute $O(z^2H^{-1/2})$ by the lower-mode bound in the proof of Theorem~\ref{thm:snapshot}, since $\int_0^1\av{\hat\theta_0^2}_h\le2/H$. Lemma~\ref{lem:farfield} bounds the other terms. After averaging in time,
+\[
+ \begin{aligned}
+ \av{w\theta}(z)&\le Cz^2\sqrt{1+\log(2/z)}+\sqrt{C_F}\,z^2\sum_i\ell_i^{-3/2}\bigl(2\ell_iJ+2+c_0^2\bigr)^{1/2}\\
+ &\le Cz^2\sqrt{1+\log(2/z)}+Cz^2\bigl(1+J^{1/2}\bigr),
+ \end{aligned}
+\]
+because $\ell_i\ge2^{i+1}$ makes $\sum_i\ell_i^{-1}$ and $\sum_i\ell_i^{-3/2}$ bounded.
+
+\emph{Conclusion.} Integrating \eqref{balance} over $(0,1)$ and using $m(0)=1$, $m(1)\ge0$ gives $J\le\int_0^1\av{w\theta}\dz+1\le C+CJ^{1/2}$, hence $J\le C$.
+\end{proof}
+
+For the snapshots of Corollary~\ref{cor:published} the layer energies are exactly $E_i=\frac{\alpha^2}2c_{BD}\,\ell_i^3$ with $c_{BD}=\int_1^2B(r)D(r)\dd r$ (about $384.4$ for the profile used in our checks). Suppose a layered family satisfying \eqref{balance} contains the $i$-th layer of such a snapshot with $\mu$-probability $p_i$ (and other contents of that layer otherwise). The proof gives $\bar E_i\le2\ell_iJ+C$ with $J\le C$, so $p_i\le C\ell_i^{-2}$, which is of order $H^{-2}$ for the deepest layers. The deep layers of the snapshot can therefore be active only for a small fraction of the time; small positive fractions are not excluded. The class is restrictive: we do not know of nontrivial solutions of the infinite-Prandtl system that stay in it for all times, and Proposition~\ref{prop:layered} does not decide the question left open in \cref{sec:published}. It does identify the averaged balance in the deep layers as an ingredient that removes the logarithmic loss when the layers are separated in frequency.
+
+%======================================================================
+\section{A criterion in terms of kinetic energy transfer}\label{sec:transfer}
+%======================================================================
+
+This section restates the problem of improving the exponent $1/2$ at fixed $\Pr$ as a question about energy transfer between horizontal scales. The horizontal scale in Corollary~\ref{cor:necessary} admits an energy interpretation: a high-frequency velocity can dissipate energy near the wall, and if its direct buoyancy input is too small, nonlinear transfer must supply the difference. We make this quantitative with a sharp horizontal projection. For the related resolved energy budget with a box filter in simulations, see Green et al.\ \cite[Sections~2.2--2.3]{Green}.
+
+For $K>0$ let $u_<$ be the orthogonal projection of $u$ onto horizontal angular frequencies $|\xi|\le K$, and $u_>=u-u_<$; use the same subscripts for other fields. Define the net kinetic energy transfer out of the low modes,
+\begin{equation}
+ \Pi_t(K)=-\frac1P\int_0^1\av{(u\otimes u):\nabla u_<}_t\dz,
+ \qquad \Pi^+(K)=\max\Bigl\{0,\limsup_{t\to\infty}\Pi_t(K)\Bigr\}.
+ \label{pi}
+\end{equation}
+Taking the positive part after averaging retains the cancellation between forward and backward transfer.
+
+\begin{theorem}[A single cutoff]\label{thm:cascade}
+For the solutions of Theorem~\ref{thm:upper} with $R\ge1$ and every $K\ge R^{1/4}$,
+\begin{align}
+ \Pi^+(K)&\le C R N,\label{reverse}\\
+ N &\le C\left(1+R^{1/4}K^{1/2}+\frac{R}{K^2}+\Pi^+(K)^{1/3}\right),\label{forward}
+\end{align}
+with $C$ independent of $P$, $L$, $R$, $K$ and the initial data. In particular, at $K=R^{3/10}$,
+\begin{equation}
+ N\le C\left(R^{2/5}+\Pi^+(R^{3/10})^{1/3}\right).
+ \label{choice}
+\end{equation}
+Thus, for fixed $P$, a uniform bound $N=O(R^{1/2-\eps})$ for some $\eps>0$ holds if and only if a uniform bound $\Pi^+(R^{3/10})=O(R^{3/2-\eta})$ holds for some $\eta>0$; the exponents need not agree.
+\end{theorem}
+
+\begin{proof}
+Put $\vartheta=T-(1-z)$. Its equation has forcing $w$, and the scalar energy identity gives
+\begin{equation}
+ D_t=\int_0^1\av{|\nabla\vartheta|^2}_t\dz=N_t-1+O(1/t).
+ \label{scalar}
+\end{equation}
+Indeed $\av{w}_h=0$ by incompressibility and impermeability. Since $u\vartheta$ is locally square integrable in space-time, $\partial_t\vartheta\in L^2_{\rm loc}H^{-1}$; testing by $\vartheta$ is justified by time smoothing, and the advection integral vanishes by the zero trace and the divergence condition. The endpoint term is bounded by $C/t$ by the maximum principle.
+
+Write $E_t^<$ and $E_t^>$ for the contributions of the two orthogonal velocity projections to $E_t$. The low part satisfies the equality
+\begin{equation}
+ \frac{\norm{u_<(t)}_2^2-\norm{u_<(0)}_2^2}{2Pt}
+ +E_t^<+\Pi_t(K)=R\int_0^1\av{w_<\vartheta_<}_t\dz .
+ \label{lowbalance}
+\end{equation}
+To justify it, note that for a fixed torus and cutoff only finitely many horizontal modes are retained. Each coefficient of $u\otimes u$ is bounded by $b(z)^2=\av{|u|^2}_h(z)$, and $\sup_zb^2\le2\norm{u}_2\norm{\partial_zu}_2$ gives $\int b^4\dz\le2\norm{u}_2^3\norm{\partial_zu}_2$, which is locally integrable in time. So the projected stress is locally in $L^2$ in space-time, and the weak time derivative of $u_<$ lies locally in $L^2$ with values in the dual of the projected solenoidal $H^1_0$ space. The standard energy equality for this Hilbert triple, obtained by time smoothing, gives \eqref{lowbalance} without an energy equality for the full velocity. The number of modes enters this justification but not \eqref{lowbalance} itself.
+
+By horizontal Poincar\'e on each of the two high-frequency components,
+\begin{equation}
+ \left|\int_0^1\av{w_>\vartheta_>}_t\dz\right|
+ \le K^{-2}\sqrt{E_t^>D_t}.
+ \label{smallprod}
+\end{equation}
+Subtracting \eqref{lowbalance} from \eqref{energy} and dropping the nonpositive high-mode final energy gives
+\begin{equation}
+ E_t^>\le \Pi_t(K)+R K^{-2}\sqrt{E_t^>D_t}
+       +\frac{\norm{u_>(0)}_2^2}{2Pt}.
+ \label{highbalance}
+\end{equation}
+All terms in \eqref{highbalance} are continuous in $t>0$, so it holds at every terminal time. For \eqref{reverse}: by \eqref{lowbalance}, \eqref{smallprod}, the full production $N_t-1$, and $\limsup E_t\le R(N-1)$, $\limsup D_t=N-1$, one gets $\Pi^+(K)\le R(N-1)+R^{3/2}(N-1)/K^2\le2RN$ for $K\ge R^{1/4}$.
+
+For \eqref{forward} take $N>4$, $\delta=4/N$ and a sequence realising $N$. Use \eqref{low} for the low part and $\av{|w_>(z)|}_t\le\sqrt{zE_t^>}$ in \eqref{layer}. If $CK\sqrt R/N\ge N/4$, the term $R^{1/4}K^{1/2}$ suffices. Otherwise the high part must supply at least $N/2$ in the limit, which gives $\liminf_jE_{t_j}^>\ge cN^3$. Young's inequality in \eqref{highbalance} gives $E_t^>\le2\Pi_t(K)+R^2D_t/K^4+\norm{u_>(0)}_2^2/(Pt)$, hence
+\[
+ cN^3\le 2\Pi^+(K)+C R^2 N/K^4,
+\]
+which yields \eqref{forward}; the additive $1$ covers $N\le4$. Balancing $R^{1/4}K^{1/2}$ against $R/K^2$ gives $K=R^{3/10}$ and \eqref{choice}. For the equivalence, take $\eta=\eps$ in the direction from a heat bound to a transfer bound (by \eqref{reverse}), and $\eps=\min(1/10,\eta/3)$ in the converse (by \eqref{choice}). The constants come from \eqref{energy}, \eqref{layer}, \eqref{low}, \eqref{scalar} and Poincar\'e's inequality, none of which depends on $P$ or $L$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[shift={(0,0)}]
+ \fill[accent!10] (0,3.4)--(2,.6)--(10,3.4)--cycle;
+ \draw[ink!50,dashed] (2,0)--(2,.6)--(0,.6) (0,3.4)--(10,3.4);
+ \draw[->,ink] (0,0)--(10.65,0) node[right] {$\alpha$};
+ \draw[->,ink] (0,0)--(0,3.9) node[above] {$\gamma$};
+ \foreach \x/\t in {0/{1/4},2/{3/10},10/{1/2}}{
+ \draw[ink] (\x,0)--(\x,-.07) node[below] {$\t$};}
+ \foreach \y/\t in {.6/{2/5},3.4/{1/2}}{
+ \draw[ink] (0,\y)--(-.07,\y) node[left] {$\t$};}
+ \draw[accent,line width=1.2pt] (0,3.4)--(2,.6)--(10,3.4);
+ \fill[ink] (2,.6) circle (2pt);
+ \node[ink,align=center] at (4.1,2.7) {Forward transfer required};
+ \node[ink] at (4.05,2.16) {$\Pi^+(R^\alpha)\gtrsim N^3$};
+ \node[ink] at (1.30,.22) {\scriptsize $1-2\alpha$};
+ \node[ink] at (7.35,1.26) {$1/4+\alpha/2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where a single cutoff must carry forward transfer. Write $N\asymp R^\gamma$ and $K=R^\alpha$. In the shaded region strictly above both sloping lines, neither explicit power in \eqref{forward} can account for the flux, so $\Pi^+(K)\gtrsim N^3$ is forced. The lines meet at $(3/10,2/5)$; equality on a sloping line requires control of constants. Observed flows ($\gamma\approx0.3$) lie below the shaded region.}
+\label{fig:cutoff}
+\end{figure}
+
+\paragraph{A sandwich, and why this is a reformulation.}
+The proof also gives a necessary interval of forward transfer (\cref{fig:cutoff}). On every sequence realising $N>4$,
+\begin{equation}
+ \liminf_{j\to\infty}\Pi_{t_j}(K)\ge c_0N^3
+ \quad\text{whenever}\quad C_1\sqrt{R/N}\le K\le c_1 N^2/\sqrt R .
+ \label{interval}
+\end{equation}
+The upper endpoint forces $\liminf_jE_{t_j}^>\ge cN^3$, and the lower endpoint makes $R^2N/K^4\le C_1^{-4}N^3$ small enough to absorb. The interval is nonempty when $N\ge(C_1/c_1)^{2/5}R^{2/5}$, and for $N\ge b\sqrt R$ with fixed $b>0$ it extends from $C_bR^{1/4}$ to $c_bR^{1/2}$ at large $R$. It is a net budget across each cutoff and assumes nothing about interactions between neighbouring scales. Combined with \eqref{reverse}, for $N\ge CR^{2/5}$,
+\[
+ c_0N^3\le\Pi^+(R^{3/10})\le CRN .
+\]
+The two ends coincide when $N\asymp\sqrt R$. The equivalence in Theorem~\ref{thm:cascade} is therefore a restatement of the energy budget at one scale: any proof that $\Pi^+(R^{3/10})\le R^{3/2-\eta}$ must in effect prove $N\lesssim R^{1/2-\eta/3}$. We know of no mechanism that bounds the transfer independently of $N$. The exponent $2/5$ comes from balancing two crude estimates, \eqref{low} and horizontal Poincar\'e in \eqref{smallprod}, and has no independent physical meaning.
+
+\paragraph{Free-fall units.}
+In terms of the free-fall velocity, $\Pi_{\rm ff}=\Pi/(R^{3/2}P^{1/2})$ and the normalised dissipation is $\eps_{\rm ff}=E/(R^{3/2}P^{1/2})=(N-1)/\sqrt{RP}$ when $E=R(N-1)$. Inequality \eqref{choice} reads
+\[
+ N\le C\bigl[R^{2/5}+P^{1/6}R^{1/2}\,\Pi_{\rm ff}^{1/3}\bigr].
+\]
+Experiments and simulations report $N\approx R^{0.3}$ at accessible Rayleigh numbers \cite{AGL}; for such flows $N<R^{2/5}$, the interval \eqref{interval} is empty, and Theorem~\ref{thm:cascade} places no constraint on the transfer. Its content concerns hypothetical flows with $N$ well above $R^{2/5}$.
+
+%======================================================================
+\section{Momentum tests below a frequency gap}\label{sec:gap}
+%======================================================================
+
+This section constructs steady fields that transport heat at the rate $\Ra^{1/2}$ and satisfy every requirement of the equations except momentum at high horizontal frequency. It shows what the relaxed problem allows and how far its fields are from solutions.
+
+Consider the steady problem on $\T_1^2\times(0,1)$ with coordinates $(x,y,z)$. Impose incompressibility, both boundary conditions, the full heat equation, and the kinetic balance
+\begin{equation}
+ \norm{\nabla u}_2^2=R Q,\qquad Q=N-1=\int_\Omega wT .
+ \label{gap:balance}
+\end{equation}
+Test momentum against smooth solenoidal fields $\Phi$ vanishing at the plates, with arbitrary vertical dependence. The defect on these tests is
+\[
+ \mathcal D(\Phi)=\int_\Omega
+ \big[P^{-1}(u\cdot\nabla)u-\Delta u-RT e_z\big]\cdot\Phi .
+\]
+Denote its dual norms with respect to $\norm{\Phi}_2$ and $\norm{\nabla\Phi}_2$ by $\norm{\mathcal D}_{0,*}$ and $\norm{\mathcal D}_{-1,*}$. \emph{Testing through $K$} means requiring $\mathcal D(\Phi)=0$ whenever all horizontal angular frequencies of $\Phi$ have length at most $K$. All modes of $u$ and $T$ are allowed in the equations being tested.
+
+\begin{theorem}[Momentum tested through a fraction of $R^{1/4}$]\label{thm:gap}
+Fix $0<\tau<1$ and $0<P\le\infty$. For every sufficiently large $R$ there are smooth steady fields satisfying incompressibility, the boundary conditions, the heat equation, \eqref{gap:balance}, and all momentum tests through $\tau R^{1/4}$, with $N\asymp R^{1/2}$. The velocity has no horizontal frequencies of length at most $\tau R^{1/4}$, including the mean, and the tests through $\tau R^{1/4}$ hold because of this frequency gap together with a symmetry of the zero mode. For $P<\infty$ the untested defect satisfies
+\begin{equation}
+ R^{-1}\norm{\mathcal D}_{-1,*}\asymp R^{-1/8},\qquad
+ R^{-1}\norm{\mathcal D}_{0,*}\asymp R^{1/4},
+ \label{gap:claims}
+\end{equation}
+with constants depending on $\tau$ and $P$; the lower-bound constants are proportional to $1/P$. In the negative norm the viscous force and the buoyancy acting on the untested modes are $O(R^{3/4})$, so for fixed $P$ the defect is larger than both by a factor of order $R^{1/8}$.
+\end{theorem}
+
+\paragraph{What is and is not new.}
+Without momentum, the heat equation together with \eqref{gap:balance} is a wall-to-wall optimal transport problem of the kind studied by Tobasco and Doering \cite{TD,DT}; Kumar \cite{Kumar} built three-dimensional branching flows and obtained $N\sim R^{1/2}$ under the heat equation and the kinetic balance (Section~6.2 of the arXiv version). The new points are the calibration to an exact kinetic balance at a prescribed $R$, the frequency gap with the exact zero-mode conditions, and the two-sided size of the defect. For comparison, Wen, Goluskin and Doering \cite{Wen} computed steady two-dimensional rolls solving the full equations between no-slip plates at $\Pr=1$ up to $\Ra=10^{14}$; with the horizontal period chosen to maximise $\Nu$ they found the classical scaling $\Nu\sim\Ra^{1/3}$, and $\Nu\sim\Ra^{1/4}$ at fixed period. The difference from Theorem~\ref{thm:gap} lies in the momentum balance that the relaxation drops.
+
+\paragraph{A restriction explaining the scale.}
+Write $\theta=T-(1-z)$. The heat equation gives $\norm{\nabla\theta}_2^2=Q=\int w\theta$. If $w$ has only horizontal frequencies of length at least $K>0$, projecting $\theta$ onto the same range and using vertical Poincar\'e gives $Q\le(K^2+\pi^2)^{-1}\norm{\nabla w}_2\norm{\nabla\theta}_2$, so $Q>0$ requires $K^2+\pi^2\le\sqrt R$. Also $K^4Q\le\norm{\nabla_hw}_2^2$ by the horizontal estimate alone, so $\norm{\partial_zw}_2^2\le(R-K^4)Q$; for $N>2$, \eqref{layer} with this derivative gives $N\lesssim\sqrt{R-K^4}$. Theorem~\ref{thm:gap} places the whole flow above any fixed fraction of the limiting frequency $R^{1/4}$. This says nothing about higher cutoffs when the low modes of the flow are nonzero.
+
+\subsection{A scalar estimate and the choice of profile}
+For a fixed smooth solenoidal velocity $U$ vanishing at the walls, let $u=aU$ with $a>0$ and solve the steady heat equation. Its solution is unique and satisfies $0\le T\le1$: the drift is skew on functions vanishing at the plates, which gives coercivity for $\theta$, and the maximum principle applies. Elliptic regularity gives smoothness. Subtracting the equations at amplitudes $a$ and $a'$ and testing with the difference gives continuity in $H^1$, since the forcing difference is $(a'-a)U\cdot\nabla T(a')$.
+
+Let $\xi$ be a smooth scalar vanishing at the walls, and write
+\[
+ D_U=\norm{\nabla U}_2^2,\quad D_\xi=\norm{\nabla\xi}_2^2,\quad
+ S=\int_\Omega U_z\xi,\quad J=\norm{U\cdot\nabla\xi}_{H^{-1}}^2 ,
+\]
+the last norm being dual to the Dirichlet gradient norm. We use the wall-to-wall transport test of Doering and Tobasco \cite[Theorem~3.1]{DT}, which underlies Kumar's construction. For $-\Delta\psi=U\cdot\nabla\xi$ with zero boundary values, testing the equation for $\theta$ gives $aS=\int\nabla\theta\cdot(\nabla\xi-a\nabla\psi)$. Since $\int\nabla\xi\cdot\nabla\psi=\int\xi\,U\cdot\nabla\xi=0$,
+\begin{equation}
+ Q(a)\ge \frac{a^2S^2}{D_\xi+a^2J}.
+ \label{gap:test}
+\end{equation}
+The coefficient one in the denominator matters near the frequency limit.
+
+Fix $\tau<\sigma<1$. Choose a smooth real function $W$ of period one, vanishing on neighbourhoods of $0$ and $1/2$, with
+\[
+ W(x+1/2)=-W(x),\qquad W(1/2-x)=W(x),
+\]
+\[
+ b=\int_0^1 W^2>0,\qquad d=\frac{\int_0^1(W')^2}{(2\pi)^2},
+ \qquad \frac{d^2}{b^2}<\sigma^{-4}.
+\]
+Such functions approximate $\sin(2\pi x)$ in $H^1$ by a symmetric cutoff within distance $\rho$ of its zeros: there the sine is $O(\rho)$ and the cutoff derivative is $O(\rho^{-1})$, so the squared derivative error is $O(\rho)$, and $d/b\to1$. The cutoff lets disjoint copies of the profile move across a cell.
+
+\begin{lemma}[Branching with a prescribed central profile]\label{lem:gap}
+For sufficiently large integers $n$ and integers $l\ge1$, put $k=2\pi n$ and $B=n2^l$. There exist smooth $U,\xi$ as above with horizontal periods $1/n$ in both directions, uniformly bounded in supremum norm, such that
+\begin{align}
+ U=W(nx)e_z,\quad \xi=W(nx) &\quad\text{outside two wall layers of thickness } C/n,
+ \label{gap:core}\\
+ \av{U_h}_h=\av{U_z U_h}_h&=0\quad\text{at every height},\label{gap:mean}\\
+ S=b+O(1/n),\quad
+ (1-C/n)k^2d\le D_U,D_\xi&\le k^2d+CB,\nonumber\\
+ J\le C/B,&\qquad \norm{\Delta U}_2\le C(k^2+B^{3/2}).
+ \label{gap:est}
+\end{align}
+Constants depend on the fixed profiles, not on $n,l$.
+\end{lemma}
+
+\begin{proof}
+We describe the layer at the upper plate in coordinates before the scaling by $1/n$. All joins have collars in which the fields are independent of height and the horizontal velocity vanishes. The construction follows the successive halvings of \cite{Kumar}; to preserve the nearly sinusoidal scalar in \eqref{gap:core}, each division transports the entire transverse profile.
+
+\emph{Redistribution in one horizontal direction.}
+Use local coordinates $(X,Y,Z)$ on a unit block. For two smooth densities $f,\widetilde f$ of equal integral on $[0,1]$, put
+\[
+ G(Y)=\int_0^Y(\widetilde f-f),\quad
+ H(Y,Z)=f(Y)+\alpha(Z)G'(Y),\quad
+ U=W(X)\bigl(0,-\alpha'(Z)G(Y),H(Y,Z)\bigr),
+\]
+where $\alpha$ increases smoothly from zero to one with constant end collars. Then $\partial_YU_Y+\partial_ZU_Z=-W\alpha'G'+W\alpha'G'=0$, and $\xi=W(X)$ is transported without change. When both densities have compact support in $(0,1)$ the velocity vanishes outside their joint convex hull in $Y$, and we may multiply $\xi$ by a cutoff equal to one near that hull.
+
+Choose a nonnegative smooth density $g_0$ of mass one supported in $(1/4,3/4)$, symmetric about $1/2$ with positive maximum there, and a smooth $h_0$, compactly supported in $(0,1)$ and equal to one near $[1/4,3/4]$. On the unit horizontal torus first redistribute $f=1$ into $g(Y)=g_0(2Y)$ for $0<Y<1/2$ and $g(Y)=g_0(2-2Y)$ on the other half; the primitive $G$ is periodic. With the vertical flow $Wg$ fixed, change $\xi$ smoothly to $Wh_0(2Y)$ on the first half and to its reflection on the second; this happens only where the velocity vanishes.
+
+In the first half use the unit-square recipe below, compressing the $Y$ coordinate and the corresponding velocity component by $1/2$; this preserves both the divergence and the material derivative. On the second half take the rotated copy under $\mathcal R(X,Y)=(1/2-X,1-Y)$ modulo one, reversing both horizontal velocity components. The initial redistribution has the same symmetry since $G(1-Y)=-G(Y)$. Under $\mathcal R$ the paired halves satisfy $U_z\circ\mathcal R=U_z$ and $U_h\circ\mathcal R=-U_h$, so $U_h$ and $U_zU_h$ have zero horizontal mean at every height; this proves \eqref{gap:mean}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=3.1cm,y=3.1cm,font=\sffamily\small]
+\definecolor{down}{HTML}{B75925}
+\foreach \offset/\captiontext in {0/Parent,1.48/Four strips,2.96/Four children}{
+ \begin{scope}[shift={(\offset,0)}]
+ \fill[ink!3] (0,0) rectangle (1,1);
+ \draw[ink!70] (0,0) rectangle (1,1);
+ \node[ink] at (.5,1.105) {\captiontext};
+ \end{scope}
+}
+\newcommand{\signpair}[4]{%
+ \fill[accent,rounded corners=.5pt] ({#1+.05*#3},{#2}) rectangle ({#1+.45*#3},{#2+#4});
+ \fill[down,rounded corners=.5pt] ({#1+.55*#3},{#2}) rectangle ({#1+.95*#3},{#2+#4});
+}
+\signpair{0}{.29}{1}{.42}
+\node[white] at (.25,.5) {$+$};
+\node[white] at (.75,.5) {$-$};
+\foreach \ys in {.28,.39,.56,.67}{
+ \signpair{1.48}{\ys}{1}{.05}
+}
+\draw[ink!50,dashed] (2.96,.5)--(3.96,.5) (3.46,0)--(3.46,1);
+\foreach \xx in {2.96,3.46}{
+ \foreach \yy in {.145,.645}{
+  \signpair{\xx}{\yy}{.5}{.21}
+ }
+}
+\foreach \xx in {1,2.48}{
+ \draw[->,line width=.85pt,ink] ({\xx+.075},.50)--({\xx+.405},.50);
+}
+\end{tikzpicture}
+\caption{One division step of Lemma~\ref{lem:gap}: horizontal sections in unit-square coordinates. The two colours distinguish upward and downward velocity. Redistribution in $Y$ separates four copies of the signed profile. Moving and expanding each strip into its own quadrant restores the parent amplitude by the Jacobian factor. The diagram shows supports schematically.}
+\label{fig:division}
+\end{figure}
+
+\emph{Division into four copies.}
+\Cref{fig:division} shows the three cross-sections used in this step. In unit-square coordinates the entering vertical velocity and scalar are $W(X)g_0(Y)$ and $W(X)h_0(Y)$. Choose four disjoint closed intervals $[s_j,s_j+\delta]$ inside $(1/4,3/4)$ avoiding $1/2$, indexed by $j=(j_1,j_2)\in\{0,1\}^2$. Apply the redistribution with
+\[
+ f=g_0,\qquad \widetilde f(Y)=
+ \sum_j (4\delta)^{-1}g_0((Y-s_j)/\delta),
+\]
+extending compactly supported functions by zero. During this step $\xi=Wh_0$. With the resulting vertical flow fixed, smoothly replace $h_0(Y)$ in the scalar by $\sum_j h_0((Y-s_j)/\delta)$; both factors equal one on the velocity support.
+
+Then move the four strips of data into the four quadrants. For strip $j$ use a smooth family of affine maps $F_Z$ with positive diagonal linear part, starting at the identity and ending at
+\[
+ (X,Y)\longmapsto
+ \left((X+j_1)/2,\ \big((Y-s_j)/\delta+j_2\big)/2\right).
+\]
+The interiors of the moving rectangles can be kept disjoint: contract each rectangle about its centre, move the centres to the quadrant centres, then expand into the quadrants. For the middle step choose four distinct temporary points avoiding all initial and final centres; move one point at a time to its temporary position and then one at a time to its target along smooth paths avoiding the stationary points in the open square. Compactness gives a positive clearance, so sufficiently small rectangles work. All maps may be held fixed near each join. Writing $p=(X,Y)$ and using the strip data $w_*,\xi_*$ at entry, prescribe at $F_Z(p)$
+\[
+ U_z=\frac{w_*(p)}{\det D F_Z},\qquad
+ U_h=U_z\,\partial_Z F_Z(p),\qquad \xi=\xi_*(p).
+\]
+The change-of-variables formula gives $\partial_Z U_z+\diver_h U_h=0$, and the chain rule gives $U\cdot\nabla\xi=0$. Extension by zero is smooth because the data have compact support in the strip interiors. The final determinant $1/(4\delta)$ restores the entering amplitudes exactly, so each quadrant carries a half-scale copy of both entering profiles.
+
+\emph{Termination and estimates.}
+On a final unit block set $w_0=W(X)g_0(Y)$, $F=\bigl(g_0(Y)\int_0^X W(s)\dd s,0\bigr)$ and
+\[
+ U_z=\beta(Z) w_0,\qquad U_h=-\beta'(Z)F,\qquad
+ \xi=\beta(Z)W(X)h_0(Y),
+\]
+where $\beta$ decreases smoothly from one to zero with constant end collars. The primitive of $W$ vanishes near both ends of each half-period, because $W$ has zero mean there and vanishes near $0$ and $1/2$; so $F$ has compact horizontal support. The block is divergence free, since $\partial_X(-\beta'g_0I)+\partial_Z(\beta Wg_0)=0$ with $I=\int_0^XW$, and it vanishes near its top.
+
+After the initial redistribution, use $l$ divisions at scales $2^{-j}$, $0\le j<l$, and terminate at scale $2^{-l}$. Each division has a fixed reference height, including the scalar interpolation and the affine moves. Scale the three coordinates together, keeping the field values unchanged. After the final scaling by $1/n$, repeat in $n^2$ horizontal tiles. Reflect the upper layer in the midplane to form the lower one, reversing $U_h$ and keeping $U_z,\xi$. Fill the region between by \eqref{gap:core}; the layers fit for large $n$ since their heights sum to $O(1/n)$.
+
+At scale $s=(n2^j)^{-1}$ the layer has volume $O(s)$ and derivatives of order $r=1,2$ cost $O(s^{-r})$. The total squared derivative costs in the layers are therefore $O(B)$ and $O(B^3)$. The central region contributes at most $k^2d$ to either first-derivative integral and $O(k^4)$ to the squared second-derivative norm, which gives the bound on $\norm{\Delta U}_2$. Finally $U\cdot\nabla\xi$ is supported within $C/B$ of the plates and bounded there by $CB$; a Dirichlet test function has $L^2$ norm on these strips at most $C/B$ times its gradient norm, so $|\av{U\cdot\nabla\xi,q}|\le CB^{-1/2}\norm{\nabla q}_2$ and $J\le C/B$. The formula for $S$ follows from \eqref{gap:core}.
+\end{proof}
+
+\subsection{Matching the kinetic balance at a prescribed Rayleigh number}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Take $n=\lfloor\sigma R^{1/4}/(2\pi)\rfloor$, so that $\tau R^{1/4}<k=2\pi n\le\sigma R^{1/4}$ for large $R$, and $R/k^4\to\sigma^{-4}$. Choose $l$ with $\eps k^2\le B=n2^l<2\eps k^2$ for a small fixed $\eps>0$. For the fields of Lemma~\ref{lem:gap} define $r(a)=a^2D_U/Q(a)$, continuous on $a>0$ by \eqref{gap:test} and $S>0$. At $a=\eta k^2$ the same estimate gives
+\[
+ \frac{r(\eta k^2)}{k^4}
+ \le\frac{(d+C\eps)(d+C\eps+C\eta^2/\eps)}{(b-C/n)^2}
+ <\sigma^{-4}\le\frac{R}{k^4}\cdot(1+o(1)),
+\]
+with strict inequality after choosing $\eps$ small, then $\eta>0$ small, then $R$ large. On the other hand $Q(a)\le Ca$ by the maximum principle, so $r(Lk^2)\ge cLk^4>R$ for a fixed large $L$, because $R/k^4\to\sigma^{-4}$. An intermediate amplitude gives \eqref{gap:balance}, with
+\[
+ a\asymp B\asymp k^2\asymp\sqrt R,\qquad Q=a^2D_U/R\asymp\sqrt R.
+\]
+Monotonicity of $r$ is not needed.
+
+The steady temperature inherits the two periods $1/n$ by uniqueness, so every nonzero horizontal frequency in the defect has length at least $k>\tau R^{1/4}$. A solenoidal test at frequency zero has $\partial_z\Phi_z=0$, and its boundary conditions force $\Phi_z=0$. Its horizontal pairing vanishes because $\av{u_h}_h=\av{wu_h}_h=0$, $\av{\Delta u_h}_h=\partial_z^2\av{u_h}_h=0$ and $\av{(u\cdot\nabla)u_h}_h=\partial_z\av{wu_h}_h=0$. Incompressibility and impermeability give $\av{w}_h=0$. These arguments do not involve $P$, so they hold for $P=\infty$ as well.
+
+\emph{Size of the untested defect.} For the negative norm the viscous contribution is at most $a\sqrt{D_U}\asymp R^{3/4}$, and the buoyancy contribution at most $R/k\asymp R^{3/4}$, by horizontal Poincar\'e on the participating modes. In the nonlinear contribution, subtract $a^2W(nx)^2 e_z\otimes e_z$ from $u\otimes u$; its divergence vanishes, its pairing with $\nabla\Phi$ has no boundary term because $\Phi=0$ at the plates, and the difference is supported in a volume $O(1/n)$. Thus
+\begin{align*}
+ \norm{\mathcal D}_{-1,*}&\le a\sqrt{D_U}+R/k+C P^{-1}a^2 n^{-1/2},\\
+ \norm{\mathcal D}_{0,*}&\le C a(k^2+B^{3/2})+R+C P^{-1}a^2\sqrt{D_U},
+\end{align*}
+which are the upper bounds in \eqref{gap:claims}, with $a^2n^{-1/2}\asymp R^{7/8}$ and $a(k^2+B^{3/2})\asymp R^{5/4}$.
+
+For the lower bounds, consider the redistribution step in a reference block. Its advective acceleration has first component zero and vertical component $W(X)^2 A(Y,Z)$ with
+\[
+ A=\alpha'(Z)\big[H G'-G\,\partial_Y H\big].
+\]
+This function is not identically zero. In the initial redistribution and in each division, $f$ has a positive value at $Y=1/2$ while $\widetilde f$ vanishes near $Y=1/2$, and there $A(1/2,Z)=-\alpha'(Z)(1-\alpha(Z))f(1/2)^2$. Choose an interior height with $0<\alpha<1$ and $\alpha'>0$, and a smooth compactly supported $\zeta(Y,Z)$ inside the redistribution step with $\int A\zeta>0$. Put
+\[
+ \varphi=(W^2)'(X)\zeta(Y,Z),\qquad
+ \Phi=(\partial_Z\varphi,0,-\partial_X\varphi).
+\]
+This solenoidal test is supported in the block, and its pairing with the advective acceleration is $\int_0^1 |(W^2)'|^2\dd X\int A\zeta>0$. The viscous pairing is zero: the tested $X$-component of $U$ vanishes, and $\Delta U_z$ changes sign under the half-period shift in $X$ while $\Phi_z$ is invariant. The factor-two compression in $Y$ preserves the acceleration formula and the cancellation.
+
+Compose the test with the inverse dilation, preserving its amplitude. Use copies in the initial redistribution of the layer at the upper plate, of scale $s=1/n$, and separately in the last division of the unrotated half of each upper tile, of scale $s=2/B$. At each scale the blocks cover a fixed positive horizontal area and have thickness proportional to $s$, so the summed test has $L^2$ norm $O(\sqrt s)$ and gradient norm $O(1/\sqrt s)$. Its advective pairing, including the factor $P^{-1}$, equals $ca^2/P$ with $c>0$ independent of the scale, since the derivative costs $1/s$; the buoyancy pairing is at most $CRs$, which is negligible for fixed $P$ since $a^2\asymp R$. Using the first scale for the negative norm and the second for the order-zero norm gives
+\[
+ \norm{\mathcal D}_{-1,*}\gtrsim P^{-1}a^2 n^{-1/2},\qquad
+ \norm{\mathcal D}_{0,*}\gtrsim P^{-1}a^2\sqrt B .
+\]
+Dividing by $R$ gives \eqref{gap:claims}.
+\end{proof}
+
+\begin{remark}[What a small normalised defect does and does not mean]\label{rem:pinfty}
+The quantity $R^{-1}\norm{\mathcal D}_{-1,*}\to0$ in \eqref{gap:claims} should not be read as closeness to a solution. Set $P=\infty$, so that momentum is the Stokes equation. The same fields satisfy every retained condition, and their defect obeys $R^{-1}\norm{\mathcal D_\infty}_{-1,*}\le R^{-1}(a\sqrt{D_U}+R/k)\lesssim R^{-1/4}$, smaller than at finite $P$. Yet $N\asymp R^{1/2}$, whereas solutions at $P=\infty$ satisfy $N\lesssim R^{1/3}\log^{1/3}R$ \cite{DOR} (and Theorem~\ref{thm:upper} with the static kernel gives $R^{1/3}\log^{1/6}R$). These fields cannot satisfy Stokes momentum exactly: in the core, horizontal momentum forces $p=p(z)$, vertical momentum then forces $T=\bar T(z)-an^2W''(nx)/R$, and the heat equation gives $\bar T''=0$ and $W''''+R\bar T'n^{-4}W=0$, which a nonzero $W$ vanishing on an open interval cannot satisfy. High horizontal frequencies already weaken the negative norm, so a small normalised defect in this norm carries no information about attainable transport. Relative to the viscous and buoyancy forces, which are $O(R^{3/4})$ in the same norm, the finite-$P$ defect $\asymp R^{7/8}/P$ is larger by $R^{1/8}$.
+\end{remark}
+
+%======================================================================
+\section{A restriction on fixed interior profiles}\label{sec:interior}
+%======================================================================
+
+In Theorem~\ref{thm:gap} the transverse scale of the flow in the interior shrinks as $R$ grows. A fixed smooth column structure in the interior meets a further obstruction from the full equations. This section makes that precise. The estimate allows a general steady Euler profile.
+
+\begin{proposition}\label{prop:bulk}
+Fix $P$, an open interior slab $S=\T_L^m\times(z_1,z_2)$ and a smooth solenoidal profile $V$ on $\overline S$ with $\av{V_z}_h=0$ at every height. Assume that $(V\cdot\nabla)V$ is the gradient of a horizontally periodic function on $S$. For any constant $a$ with $|a|\le M\sqrt R$, set
+\[
+ d^2=\limsup_{t\to\infty}\int_{z_1}^{z_2}\av{|u-aV|^2}_t\dz .
+\]
+Every solution of \cref{sec:setting} with $R\ge1$ satisfies $N\le C(1+d)$, where $C$ may depend on $P,M,S,V$.
+\end{proposition}
+
+\begin{proof}
+Choose $\chi\in C_c^\infty((z_1,z_2))$ with integral one. Lift $q=\chi V_z$ to a solenoidal test by setting
+\[
+ \Phi_z=q,\qquad \Phi_h=-\nabla_h\Delta_h^{-1}\partial_z q ,
+\]
+the inverse being taken on mean-zero functions. This test is compactly supported in height inside $S$. Write $[f]_t=\int_{z_1}^{z_2}\av f_t\dz$ and $d_t=[|u-aV|^2]_t^{1/2}$. Flux constancy up to $O(1/t)$, integration by parts and $|T|\le1$ give
+\[
+ N_t\le C(1+d_t)+|a|\,|[Tq]_t|+O(1/t).
+\]
+Test \eqref{mom} with $\Phi$. The purely quadratic term in $aV$ vanishes by the gradient assumption, since $\int(V\cdot\nabla V)\cdot\Phi=0$ for a gradient and a solenoidal $\Phi$ vanishing near $z_1,z_2$. Moving both viscous derivatives and one derivative of the nonlinear term onto the test gives
+\[
+ R\,|[Tq]_t|\le C\bigl(|a|+d_t+P^{-1}(|a|d_t+d_t^2)\bigr)+o(1).
+\]
+The endpoint term $(u(t)-u_0,\Phi)/(Pt)$ tends to zero for fixed $R$, $P$ and initial data, because \eqref{energy} and vertical Poincar\'e give $\norm{u(t)}_2^2\le\norm{u_0}_2^2+CPR^2t$ along admissible times; this transient does not enter the final constant. If $d\le\sqrt R$, take the upper limit and use $|a|\le M\sqrt R$. Otherwise Theorem~\ref{thm:upper} already gives $N\lesssim\sqrt R\le d$.
+\end{proof}
+
+For example $V=W(x)e_z$ with a fixed smooth mean-zero $W$ is allowed. The gradient hypothesis is used only through $\int(V\cdot\nabla V)\cdot\Phi=0$. The proposition has content only when $d\ll\sqrt R$. In free-fall units, dividing velocities by $\sqrt{PR}$: if $\norm{u/\sqrt{PR}-b_RV}_{L^2(S)}\le K_0R^{-\beta}$ with $|b_R|\le B_0$ and $P,S,V,B_0,K_0$ fixed, then $N=O(1+R^{1/2-\beta})$. This conclusion needs an independent approximation estimate. For the profiles $V=W(nx)e_z$ of Theorem~\ref{thm:gap}, with $n\asymp R^{1/4}$, the norms $\norm{\nabla\Phi}_\infty$ and $\norm{\Delta\Phi}_2$ of the test grow like $n$ and $n^2$, so the constant is not uniform and the proposition says nothing about them.
+
+%======================================================================
+\section{Limits and open problems}\label{sec:limits}
+%======================================================================
+
+This section states plainly what the results do not show.
+
+\begin{itemize}
+\item The exponent $1/2$ at fixed finite $\Pr$ is not improved. Theorem~\ref{thm:upper} improves logarithms only, and its first term is weaker than the known infinite-Prandtl bounds \cite{DOR,OS}.
+\item Theorem~\ref{thm:snapshot} concerns temperatures that are only known to be bounded. It does not decide the flux bound for temperatures generated by the evolution, and Corollary~\ref{cor:published} does not refute the infinite-Prandtl Nusselt bounds of \cite{CM,Seis}. It does show that the published proofs need an argument at the steps identified in \cref{sec:published}.
+\item Proposition~\ref{prop:layered} applies to a restrictive layered class; we do not know whether nontrivial solutions stay in it.
+\item Theorem~\ref{thm:cascade} is a reformulation, not a reduction: no independent bound on the energy transfer is given, and the threshold $2/5$ has no physical meaning.
+\item Theorem~\ref{thm:gap} concerns a relaxation of momentum whose tests are met by the frequency gap. It is not evidence that the full equations admit $\Nu\sim\Ra^{1/2}$ at fixed $\Pr$. Whether an exact solution lies near these fields in any norm is a separate stability question.
+\end{itemize}
+
+Three questions are left open by this paper. (i) Does a long-time averaged version of the wall flux bound hold for genuine infinite-Prandtl evolutions, uniformly in the depth? (ii) Can cancellation in the signed product of the inertial response with the evolving temperature improve the inertial term at fixed $\Pr$ (the absolute estimate is attained by Proposition~\ref{prop:scaling})? (iii) Is there a mechanism bounding the energy transfer across $\Ra^{3/10}$ independently of the heat flux?
+
+\section*{Plain-English summary}
+\addcontentsline{toc}{section}{Plain-English summary}
+When a layer of fluid is heated from below, it overturns and carries heat upward much faster than conduction alone. Physicists expect the enhancement factor, the Nusselt number, to grow like the cube root of the heating strength, or perhaps like its square root at extreme heating. Mathematicians can prove only that it grows no faster than the square root.
+
+This paper does four things. First, it proves a slightly sharper ceiling when the fluid is very viscous compared with how fast it conducts heat, by tracking how a push at one height in the fluid makes the fluid near the wall move. Second, it shows that a commonly used shortcut, which treats the temperature as an arbitrary bounded field and ignores how it evolves, must lose a factor that grows like the square root of the logarithm of the heating strength; the losing examples stack thin layers of ever finer ripples near the wall. This shows that two recently published intermediate estimates do not hold as stated, so their proofs of the cube-root law need repair at those steps, although the law itself is not shown to fail. For one restricted family of temperature fields, the paper shows that the heat balance averaged over time does repair the estimate. Third, it shows that beating the square-root ceiling at fixed fluid properties is the same as showing that energy cannot be pushed from large to small horizontal scales too efficiently; this rephrases the problem but does not solve it. Fourth, it builds flows that carry heat at the square-root rate and satisfy every requirement except the force balance at fine horizontal scales, and it measures how badly they violate that balance. The proofs were checked with AI assistance and have not been peer reviewed.
+
+\appendix
+\section{Computational checks}\label{app:checks}
+The scripts below accompany the paper. They check finite statements and the bookkeeping; they are not part of any proof. Each runs on one thread with Python, NumPy, SymPy and mpmath.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.6cm}X@{}}
+\toprule
+Script & What it checks\\
+\midrule
+\texttt{check\_profile.py} & $(1-\partial_r^2)^2(r\sinh r)=0$; $B(0),B'(0),B''(0)=0,0,2$; $\int_0^\infty r\ee^{-r}D=2$ symbolically and by quadrature; $c_{BD}=\int BD\approx384.373$ for the explicit smooth cutoff used in the scripts\\
+\texttt{check\_flux.py} & the clamped Green function; the response formula of Theorem~\ref{thm:snapshot} in the slab and the half-space; the flux $\av{\theta\Sop\theta}_h(\delta)/(\alpha^2\delta^2)$ for $J=1,\dots,7$ (it grows like $\sqrt J$ and equals the half-space value); the probe bound \eqref{probe}; the quantity of Corollary~\ref{cor:published}(b), equal to $-2\alpha^2\av{g\tanh g}_h$\\
+\texttt{check\_far\_field.py} & the two elementary inequalities and the Gram eigenvalue bound of Lemma~\ref{lem:farfield}; the optimal constant (about $1.11$), sampled over $10^{-3}\le\kappa\le10^3$ and $10^{-6}\le z/\ell\le1/2$ by an exact $2\times2$ Rayleigh quotient\\
+\texttt{check\_kernel.py} & numerical Laplace inversion of the rescaled band kernel of Lemma~\ref{lem:band} for sample $a,H,z,y$, vertical and horizontal forces; total variation in time against $\min(z^2,1)\ee^{-|z-y|/2}$\\
+\texttt{check\_exponents.py} & the exponent bookkeeping of Theorems~\ref{thm:upper}, \ref{thm:cascade}, \ref{thm:gap}, Corollary~\ref{cor:necessary} and the free-fall conversion\\
+\texttt{supplied\_check.py} & the exact identities of the original submission (moments, profile, exponents)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{Acknowledgements and licence}
+\addcontentsline{toc}{section}{Acknowledgements and licence}
+Related Evidence Press release: bounds on heat transport in internally heated convection, \doi{10.5281/zenodo.23172948}. The text and figures are dedicated to the public domain under CC0~1.0; the code is released under the MIT licence.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\small\sloppy
+\bibitem{AGL} G. Ahlers, S. Grossmann and D. Lohse. Heat transfer and large scale dynamics in turbulent Rayleigh--B\'enard convection. \emph{Rev. Mod. Phys.} \textbf{81} (2009), 503--537. \doi{10.1103/RevModPhys.81.503}.
+
+\bibitem{CM} S. Chanillo and A. Malchiodi. Sharp bounds on the Nusselt number in Rayleigh--B\'enard convection and a bilinear estimate by Coifman--Meyer. \emph{Invent. Math.} \textbf{240} (2025), 633--660. \doi{10.1007/s00222-025-01326-z}.
+
+\bibitem{CNO} A. Choffrut, C. Nobili and F. Otto. Upper bounds on Nusselt number at finite Prandtl number. \emph{J. Differential Equations} \textbf{260} (2016), 3860--3880. \doi{10.1016/j.jde.2015.10.051}. See also \arxiv{1412.4812}.
+
+\bibitem{CD} P. Constantin and C. R. Doering. Heat transfer in convective turbulence. \emph{Nonlinearity} \textbf{9} (1996), 1049--1060. \doi{10.1088/0951-7715/9/4/013}.
+
+\bibitem{CD99} P. Constantin and C. R. Doering. Infinite Prandtl number convection. \emph{J. Stat. Phys.} \textbf{94} (1999), 159--172. \doi{10.1023/A:1004511312885}.
+
+\bibitem{DJLW} Z. Ding, X. Jin, H. Li and B. Wen. Rigorous $\mathrm{Ra}^{2/5}$ bound on heat transport in stress-free Rayleigh--B\'enard convection. Preprint, 2026. \arxiv{2612.03184}.
+
+\bibitem{DC} C. R. Doering and P. Constantin. Variational bounds on energy dissipation in incompressible flows. III. Convection. \emph{Phys. Rev. E} \textbf{53} (1996), 5957--5981. \doi{10.1103/PhysRevE.53.5957}.
+
+\bibitem{DOR} C. R. Doering, F. Otto and M. G. Reznikoff. Bounds on vertical heat transport for infinite-Prandtl-number Rayleigh--B\'enard convection. \emph{J. Fluid Mech.} \textbf{560} (2006), 229--241. \doi{10.1017/S0022112006000097}.
+
+\bibitem{DT} C. R. Doering and I. Tobasco. On the optimal design of wall-to-wall heat transport. \emph{Comm. Pure Appl. Math.} \textbf{72} (2019), 2385--2448. \doi{10.1002/cpa.21832}. See also \arxiv{1712.08945}.
+
+\bibitem{Green} G. Green, D. G. Vlaykov, J. P. Mellado and M. Wilczek. Resolved energy budget of superstructures in Rayleigh--B\'enard convection. \emph{J. Fluid Mech.} \textbf{887} (2020), A21. \doi{10.1017/jfm.2019.1008}.
+
+\bibitem{Howard} L. N. Howard. Heat transport by turbulent convection. \emph{J. Fluid Mech.} \textbf{17} (1963), 405--432. \doi{10.1017/S0022112063001427}.
+
+\bibitem{Kraichnan} R. H. Kraichnan. Turbulent thermal convection at arbitrary Prandtl number. \emph{Phys. Fluids} \textbf{5} (1962), 1374--1389. \doi{10.1063/1.1706533}.
+
+\bibitem{Kumar} A. Kumar. Three dimensional branching pipe flows for optimal scalar transport between walls. \emph{Nonlinearity} \textbf{37} (2024), 115011. \doi{10.1088/1361-6544/ad789e}. See also \arxiv{2205.03367}.
+
+\bibitem{Liu} M. Liu. Assessment of Proposition~2.3 in Chanillo and Malchiodi \cite{CM}. ELVIA Evidence Atlas, \href{https://elvia-atlas.org/atlas/cases/math2025-0066.html}{case math2025-0066}, version~1 (initial report; independent review listed as pending when accessed on 12 December 2026).
+
+\bibitem{Malkus} W. V. R. Malkus. The heat transport and spectrum of thermal turbulence. \emph{Proc. R. Soc. Lond. A} \textbf{225} (1954), 196--212. \doi{10.1098/rspa.1954.0197}.
+
+\bibitem{NO} C. Nobili and F. Otto. Limitations of the background field method applied to Rayleigh--B\'enard convection. \emph{J. Math. Phys.} \textbf{58} (2017), 093102. \doi{10.1063/1.5002559}.
+
+\bibitem{OS} F. Otto and C. Seis. Rayleigh--B\'enard convection: improved bounds on the Nusselt number. \emph{J. Math. Phys.} \textbf{52} (2011), 083702. \doi{10.1063/1.3623417}.
+
+\bibitem{Seis} C. Seis. Infinite Prandtl number convection with Navier-slip boundary conditions. \emph{Comm. Math. Phys.} \textbf{407} (2026), article 125. \doi{10.1007/s00220-026-05637-x}.
+
+\bibitem{TD} I. Tobasco and C. R. Doering. Optimal wall-to-wall transport by incompressible flows. \emph{Phys. Rev. Lett.} \textbf{118} (2017), 264502. \doi{10.1103/PhysRevLett.118.264502}.
+
+\bibitem{Wang} X. Wang. Asymptotic behavior of the global attractors to the Boussinesq system for Rayleigh--B\'enard convection at large Prandtl number. \emph{Comm. Pure Appl. Math.} \textbf{60} (2007), 1293--1318. \doi{10.1002/cpa.20170}.
+
+\bibitem{WD} J. P. Whitehead and C. R. Doering. Ultimate state of two-dimensional Rayleigh--B\'enard convection between free-slip fixed-temperature boundaries. \emph{Phys. Rev. Lett.} \textbf{106} (2011), 244501. \doi{10.1103/PhysRevLett.106.244501}.
+
+\bibitem{Wen} B. Wen, D. Goluskin and C. R. Doering. Steady Rayleigh--B\'enard convection between no-slip boundaries. \emph{J. Fluid Mech.} \textbf{933} (2022), R4. \doi{10.1017/jfm.2021.1042}.
+\end{thebibliography}
+
+\end{document}

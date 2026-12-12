@@ -1,0 +1,9 @@
+Python 3.13.5 mpmath 1.3.0 SymPy 1.14.0
+Numerical precision 70 decimal digits
+Real moment and source quadratures: 72 max absolute error 6.9006157e-56
+Clamped solutions: 80 cases at 6 heights, 480 values, max absolute discrepancy 1.5439055e-58
+Exact lacunary second and fourth moments verified for 1 <= J <= 32.
+Symbolic identities verified for the clamped profile, redistribution, solenoidal test and affine transport.
+R=10^15. CNO crossover expression 325663.422412, manuscript balance 30706.549498.
+These are expressions without unknown inequality constants.
+PASS. Local checks only. No trajectory, asymptotic law or universal estimate is certified.

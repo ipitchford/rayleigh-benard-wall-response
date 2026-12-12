@@ -1,0 +1,9 @@
+1: x e^x - sinh x <= x^2 e^x and sinh x - x e^-x <= x^2 e^x on x >= 0: OK
+2: Gram eigenvalue bound (1-e^-2K-2Ke^-K)/2 >= 0.0644529 for K >= 1: OK
+3: sharp constant sup C_F = 1.11141 at K = kl = 2.239, z/l = 1.0e-6
+   K = 0.001    C_F(K, 1/2) = 5.82834e-7
+   K = 0.1      C_F(K, 1/2) = 0.00535321
+   K = 1        C_F(K, 1/2) = 0.241984
+   K = 10       C_F(K, 1/2) = 0.00110575
+   K = 100      C_F(K, 1/2) = 7.59044e-42
+ALL FAR-FIELD CHECKS PASSED

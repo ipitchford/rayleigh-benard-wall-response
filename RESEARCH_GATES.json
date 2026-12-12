@@ -1,0 +1,312 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 12 December 2026 for 0.1.0-candidate from the dated searches recorded with the supplied draft, the citing sweep and source reading recorded in VERIFICATION.md, REVIEW.md and Sections 1, 5.2 and 9 of the paper. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For Ra >= 1, Nu <= C min{Ra^(1/2), Ra^(1/3) log^(1/6)(2+Ra) + (Ra/Pr)^(1/2)} between no-slip plates at finite Prandtl number",
+   "unit": "statement",
+   "paperLocation": "Theorem 1, display (4), Section 4",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Rayleigh Benard rigorous upper bound finite Prandtl number no slip Nusselt number improved scaling 1/2; steady Rayleigh-Benard no-slip upper bound 1/3 Wen; Nusselt Choffrut Ra/Pr 1/2 1/6 logarithm; Stokes half-space wall kernel Green tensor"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "Choffrut, Nobili and Otto 2016, Theorem 1: (Ra log Ra)^(1/3) for Pr >~ (Ra log Ra)^(1/3) and (Ra log Ra/Pr)^(1/2) otherwise; Wang 2007; Constantin-Doering and Doering-Constantin 1996 for the square root",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "a logarithmic refinement of the bound of Choffrut, Nobili and Otto; the exponents are not improved; no priority claim"
+  },
+  {
+   "claim": "A pointwise-in-height bound on the time-integrated Stokes response of each band of horizontal frequencies, measured in total variation and summed against the nonlinear force before the energy inequality is used",
+   "unit": "method",
+   "paperLocation": "Lemma 2, Lemma 3, Section 3 and Section 4.2",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Rayleigh Benard rigorous upper bound finite Prandtl number no slip Nusselt number improved scaling 1/2; steady Rayleigh-Benard no-slip upper bound 1/3 Wen; Nusselt Choffrut Ra/Pr 1/2 1/6 logarithm; Stokes half-space wall kernel Green tensor"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "Choffrut, Nobili and Otto 2016: the inertial term as a force in the time-dependent Stokes equations, controlled near the walls by a weighted maximal-regularity estimate",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the approach is credited to Choffrut, Nobili and Otto; the band-by-band kernel bound in measure norm is the refinement used here; no priority claim"
+  },
+  {
+   "claim": "For temperatures known only to lie between 0 and 1, the flux of the Stokes response at distance delta from a wall is at most and at least of order delta^2 sqrt(log(1/delta))",
+   "unit": "statement",
+   "paperLocation": "Theorem 6, Section 5.1, Figure 2",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Chanillo Malchiodi Nusselt counterexample correction erratum; Nusselt maximum principle counterexample slab elliptic Seis; lacunary; Poisson"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "logarithmic losses in static estimates known from Constantin-Doering 1999, Doering-Otto-Reznikoff 2006 and Otto-Seis 2011",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the existence of a logarithmic loss is credited as known; the exact rate for the flux with explicit extremal fields is what the paper adds; no priority claim"
+  },
+  {
+   "claim": "Extremal fields stacking thin forcing layers with lacunary horizontal frequencies beta 5^(j-1) at heights of order 5^(-j)",
+   "unit": "method",
+   "paperLocation": "Proof of Theorem 6",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Chanillo Malchiodi Nusselt counterexample correction erratum; Nusselt maximum principle counterexample slab elliptic Seis; lacunary; Poisson"
+    }
+   ],
+   "closestPriorWork": "a lacunary example with frequencies 5^j on disjoint intervals in an unrefereed report by Liu (ELVIA Evidence Atlas, case math2025-0066, version 1) on Proposition 2.3 of Chanillo-Malchiodi",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the lacunary idea is credited to the report; the clamped construction and its proofs do not depend on it; no priority claim"
+  },
+  {
+   "claim": "Consequences for two published intermediate estimates: the bound stated for arbitrary bounded temperatures in Seis (CMP 2026, Section 2.2) does not hold as quantified; Propositions 3.2 and 3.3 of Chanillo-Malchiodi (Invent. Math. 2025) do not hold as stated, already at the initial time of smooth solutions; the proof steps using them do not go through as written; the final Nusselt bounds are neither proved nor refuted here",
+   "unit": "identification",
+   "paperLocation": "Corollary 7, Section 5.2, Table 3",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Chanillo Malchiodi Nusselt counterexample correction erratum; Nusselt maximum principle counterexample slab elliptic Seis; lacunary; Poisson"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "Liu, ELVIA Evidence Atlas report on Proposition 2.3 of Chanillo-Malchiodi (a different statement; unrefereed); the citing sweep found no correction or counterexample for the estimates of Section 5.2",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the published statements were read at their published versions; Theorem 6 does not decide the flux bound for temperatures generated by the evolution, and nothing here suggests that Nu <~ Ra^(1/3) fails; no priority claim"
+  },
+  {
+   "claim": "For layered temperature families satisfying the averaged heat balance with an absolutely continuous mean profile, the flux is bounded independently of the depth; deep layers of the extremal snapshots can be present only with probability O(l_i^(-2))",
+   "unit": "statement",
+   "paperLocation": "Lemma 8, Proposition 9, Section 5.3",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Chanillo Malchiodi Nusselt counterexample correction erratum; Nusselt maximum principle counterexample slab elliptic Seis; lacunary; Poisson"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "none found; the averaged heat balance is standard (Section 4 and the infinite-Prandtl literature)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "added during review as the extension; audited in the second round; the class is restrictive; no priority claim"
+  },
+  {
+   "claim": "At fixed Pr, Nu = O(Ra^(1/2-eps)) for some eps > 0 iff the net kinetic energy transfer across horizontal wavenumber Ra^(3/10) is O(Ra^(3/2-eta)) for some eta > 0",
+   "unit": "statement",
+   "paperLocation": "Theorem 10, Section 6, Figure 3",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Rayleigh Benard kinetic energy spectral flux horizontal cutoff cascade; 2/5 energy flux Nusselt horizontal spectral flux R^3/10; resolved energy budget superstructures"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "Green, Vlaykov, Mellado and Wilczek 2020 (resolved energy budget with a horizontal filter, numerical)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "a reformulation, not a reduction; no priority claim"
+  },
+  {
+   "claim": "Steady fields with Nu ~ Ra^(1/2) satisfying the heat equation, the kinetic energy balance and every momentum test of horizontal frequency below tau Ra^(1/4), with the size of the untested defect",
+   "unit": "object",
+   "paperLocation": "Theorem 11, Lemma 12, Remark 13, Section 7",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Rayleigh Benard bounds wavenumber Nusselt Ra^1/4; branching momentum heat transport wall to wall Kumar Fourier modes; negative norm residual small projection Rayleigh Benard"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "Kumar 2024 (three-dimensional branching flows with Nu ~ Ra^(1/2) under the heat equation and kinetic balance); Tobasco-Doering 2017 and Doering-Tobasco 2019 (wall-to-wall optimal transport); Wen-Goluskin-Doering 2022 (steady rolls)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the branching construction is Kumar's; the calibration at a prescribed Ra, the frequency gap and the two-sided defect size are what the paper adds; no priority claim"
+  },
+  {
+   "claim": "Every solution with Ra >= 1 satisfies Nu <= C(1 + d), with d the distance to a fixed interior profile satisfying a gradient condition",
+   "unit": "statement",
+   "paperLocation": "Proposition 14, Section 8",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "public web, arXiv and journal pages, searched by the author of the supplied draft; dated record kept with the review inputs (not shipped)",
+     "query": "Rayleigh Benard rigorous upper bound finite Prandtl number no slip Nusselt number improved scaling 1/2; steady Rayleigh-Benard no-slip upper bound 1/3 Wen; Nusselt Choffrut Ra/Pr 1/2 1/6 logarithm; Stokes half-space wall kernel Green tensor"
+    },
+    {
+     "date": "2026-12-12",
+     "corpus": "Semantic Scholar citation lists, screened by title by the review lead (VERIFICATION.md, Sources)",
+     "query": "works citing Choffrut-Nobili-Otto 2016 (32 records), Chanillo-Malchiodi 2025 (6 records) and Seis 2026 (2 records)"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "constants depend on the profile; no priority claim"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Seis, Infinite Prandtl number convection with Navier-slip boundary conditions, Comm. Math. Phys. 407 (2026), article 125",
+   "usedFor": "the estimate examined in Corollary 7 and Table 3",
+   "readWhat": "published open-access version: Section 2.2 with equations (15)-(19) and Theorems 1-4",
+   "evidenceLocator": "https://doi.org/10.1007/s00220-026-05637-x",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Chanillo and Malchiodi, Sharp bounds on the Nusselt number in Rayleigh-Benard convection and a bilinear estimate by Coifman-Meyer, Invent. Math. 240 (2025), 633-660",
+   "usedFor": "the estimates examined in Corollary 7 and Table 3",
+   "readWhat": "published open-access version: Theorem 1.2, Corollary 1.3, equations (5), (8)-(10), (33), (34), Lemma 3.1, Propositions 3.2 and 3.3 and the proof of Theorem 1.2",
+   "evidenceLocator": "https://doi.org/10.1007/s00222-025-01326-z",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Choffrut, Nobili and Otto, Upper bounds on Nusselt number at finite Prandtl number, J. Differential Equations 260 (2016)",
+   "usedFor": "the comparison in Theorem 1",
+   "readWhat": "arXiv:1412.4812v1: Theorem 1 and the discussion of Wang's result",
+   "evidenceLocator": "https://arxiv.org/abs/1412.4812v1",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Kumar, Three dimensional branching pipe flows for optimal scalar transport between walls, Nonlinearity 37 (2024)",
+   "usedFor": "the branching flows adapted in Theorem 11",
+   "readWhat": "arXiv:2205.03367v1, Section 6.2",
+   "evidenceLocator": "https://arxiv.org/abs/2205.03367v1",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Wen, Goluskin and Doering, Steady Rayleigh-Benard convection between no-slip boundaries, J. Fluid Mech. 933 (2022)",
+   "usedFor": "the comparison with steady rolls in Section 7",
+   "readWhat": "arXiv:2008.08752v2, steady-roll results",
+   "evidenceLocator": "https://arxiv.org/abs/2008.08752v2",
+   "date": "2026-12-12"
+  },
+  {
+   "citation": "Liu, Assessment of Proposition 2.3 in Chanillo and Malchiodi, ELVIA Evidence Atlas, case math2025-0066, version 1 (unrefereed)",
+   "usedFor": "credit for the lacunary idea only; no argument depends on it",
+   "readWhat": "version 1 of the report (independent review listed as pending)",
+   "evidenceLocator": "https://elvia-atlas.org/atlas/cases/math2025-0066.html",
+   "date": "2026-12-12"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The exponent 1/2 at fixed finite Pr is not improved; Theorem 1 improves logarithms only",
+   "closingQuestion": "Is there a power improvement on Ra^(1/2) at fixed finite Pr between no-slip plates?",
+   "triedOrSearched": "Theorem 10 restates the question as a bound on energy transfer at one horizontal scale; Theorem 11 shows that momentum tests below a frequency gap cannot rule out Nu ~ Ra^(1/2)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "the central open problem of the field; stated in the abstract and Section 9"
+  },
+  {
+   "limitation": "Theorem 6 does not decide the flux bound for temperatures generated by the infinite-Prandtl evolution",
+   "closingQuestion": "Does a long-time averaged wall flux bound hold for genuine infinite-Prandtl evolutions, uniformly in the depth?",
+   "triedOrSearched": "Lemma 8 and Proposition 9 settle a restrictive layered class using the averaged heat balance",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "open question (i) of Section 9"
+  },
+  {
+   "limitation": "Proposition 9 applies to a restrictive layered class; no nontrivial solution is known to stay in it",
+   "closingQuestion": "Do solutions of the infinite-Prandtl system remain in the layered class, or can the class be enlarged?",
+   "triedOrSearched": "the frozen snapshots are layered at each time; solutions started from them are not shown to stay layered (REVIEW.md, round 2)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in Section 9"
+  },
+  {
+   "limitation": "Theorem 10 is a reformulation, not a reduction",
+   "closingQuestion": "Is there a mechanism bounding the energy transfer across Ra^(3/10) independently of the heat flux?",
+   "triedOrSearched": "the sandwich c0 N^3 <= Pi+(Ra^(3/10)) <= C Ra N shows the restatement; the necessary interval is empty for flows with N near Ra^0.3",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "open question (iii) of Section 9"
+  },
+  {
+   "limitation": "The inertial term is estimated in absolute value",
+   "closingQuestion": "Can cancellation in the signed product of the inertial response with the evolving temperature improve the inertial term at fixed Pr?",
+   "triedOrSearched": "Proposition 5 shows that the absolute estimate is attained by an explicit family",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "open question (ii) of Section 9"
+  },
+  {
+   "limitation": "Theorem 11 concerns a relaxation of momentum; it is not evidence that the full equations admit Nu ~ Ra^(1/2)",
+   "closingQuestion": "Does an exact solution lie near these fields in any norm?",
+   "triedOrSearched": "the untested defect is computed two-sidedly and compared with the viscous and buoyancy forces; Remark 13 treats infinite Pr",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "a separate stability question, stated in Section 9"
+  },
+  {
+   "limitation": "Proposition 2.3 of Chanillo-Malchiodi, which Liu's report addresses, is not examined",
+   "closingQuestion": "Does the status of Proposition 2.3 change any statement of the paper?",
+   "triedOrSearched": "no argument of the paper uses Proposition 2.3 or Liu's report; Corollary 7 uses the clamped equation directly",
+   "estimatedCost": "several hours of reading and checking",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "outside the claims of the paper; stated in Section 5.2 and VERIFICATION.md"
+  },
+  {
+   "limitation": "No part of the work is formalised in a proof assistant, and no independent human has read the proofs",
+   "closingQuestion": "Can the band response lemma and the extremal construction be formalised or refereed?",
+   "triedOrSearched": "AI-assisted line-by-line reading and two rounds of adversarial audits by a second AI model; numerical checks of finite statements",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "beyond the scope of this release; stated on every public surface"
+  }
+ ],
+ "extensionScout": {
+  "by": "review lead, with the internal AI-assisted review (five-role review, adversarial audits by a second AI model)",
+  "date": "2026-12-12",
+  "proposals": [
+   "quantify the energy-transfer equivalence with explicit constants",
+   "decide whether the extremal snapshots can be dynamically admissible within an explicit class",
+   "prove the near-wall suppression route for a natural restricted class of flows"
+  ],
+  "actions": [
+   "the second proposal was taken as the most tractable: Lemma 8 and Proposition 9 prove a bounded flux for a layered class under the averaged heat balance, and show that deep layers of the extremal snapshots can be present only with probability O(l_i^(-2)); audited in the second round",
+   "the first and third proposals were not pursued in this version; the open questions are listed in Section 9"
+  ]
+ }
+}

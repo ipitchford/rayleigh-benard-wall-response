@@ -1,0 +1,7 @@
+(1-d^2)^2 (r sinh r) = 0 : OK
+B(0), B'(0), B''(0) = [0, 0, 2] : OK
+integration by parts gives int r e^{-r} D dr = 2 : OK
+quadrature: int_1^2 r e^{-r} D(r) dr = 2.0
+int B D = 384.37308010153582095   int (LB)^2 = 384.37308010153582095
+sup|D| ~ 12391.0426018  at r ~ 1.9093804   alpha = 4.0348473e-5
+ALL PROFILE CHECKS PASSED

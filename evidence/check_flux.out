@@ -1,0 +1,13 @@
+A: free-space kernel solves (m^2-d^2)^2 g = delta (C^2, jump of g''' = 1): OK
+A: clamped traces and symmetry, worst relative residual 7.7e-07
+B: response to D(lam y) equals lam^-2 B(lam z) (slab and half-space), worst rel. error 2.1e-10
+C:  J   delta        <g tanh g>  sqrt(J/6)   cross/d^2   self/d^2   F_J(slab)  F_J(half)  probe   CM-3.2/alpha^2
+    1  5.000e-02    0.40584    0.40825     0.41008    0.00317    0.41325    0.41325   0.006   -0.81168
+    2  1.000e-02    0.63205    0.57735     0.63547    0.00224    0.63771    0.63771   0.005   -1.26410
+    3  2.000e-03    0.82213    0.70711     0.82510    0.00192    0.82703    0.82703   0.005   -1.64426
+    4  4.000e-04    0.98062    0.81650     0.98329    0.00168    0.98496    0.98496   0.004   -1.96124
+    5  8.000e-05    1.12167    0.91287     1.12411    0.00152    1.12563    1.12563   0.004   -2.24335
+    6  1.600e-05    1.24858    1.00000     1.25084    0.00139    1.25223    1.25223   0.004   -2.49716
+    7  3.200e-06    1.36521    1.08012     1.36734    0.00129    1.36863    1.36863   0.004   -2.73043
+C: F_J increasing, F_J >= sqrt(J/6) - 1 for all J computed: OK
+ALL FLUX CHECKS PASSED

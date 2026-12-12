@@ -1,0 +1,80 @@
+a=0.5 H=   4 z=0.1 y=0.3 vert   TV=2.6768e-04  TV/bound=0.030  tail_ok=True
+a=0.5 H=   4 z=0.1 y=0.3 horiz  TV=1.7549e-03  TV/bound=0.194  tail_ok=True
+a=0.5 H=   4 z=0.5 y=0.5 vert   TV=6.3774e-03  TV/bound=0.026  tail_ok=True
+a=0.5 H=   4 z=0.5 y=0.5 horiz  TV=3.1812e-02  TV/bound=0.127  tail_ok=True
+a=0.5 H=   4 z=0.5 y=2.0 vert   TV=1.0658e-02  TV/bound=0.090  tail_ok=True
+a=0.5 H=   4 z=0.5 y=2.0 horiz  TV=1.0494e-02  TV/bound=0.089  tail_ok=True
+a=0.5 H=   4 z=1.0 y=3.0 vert   TV=1.3487e-02  TV/bound=0.037  tail_ok=True
+a=0.5 H=   4 z=1.0 y=3.0 horiz  TV=4.3394e-02  TV/bound=0.118  tail_ok=True
+a=0.5 H=   4 z=2.0 y=2.5 vert   TV=5.6974e-02  TV/bound=0.073  tail_ok=True
+a=0.5 H=   4 z=2.0 y=2.5 horiz  TV=7.6605e-02  TV/bound=0.098  tail_ok=True
+a=0.5 H=  16 z=0.1 y=0.3 vert   TV=2.8144e-04  TV/bound=0.031  tail_ok=True
+a=0.5 H=  16 z=0.1 y=0.3 horiz  TV=1.9258e-03  TV/bound=0.213  tail_ok=True
+a=0.5 H=  16 z=0.5 y=0.5 vert   TV=7.1928e-03  TV/bound=0.029  tail_ok=True
+a=0.5 H=  16 z=0.5 y=0.5 horiz  TV=3.7906e-02  TV/bound=0.152  tail_ok=True
+a=0.5 H=  16 z=0.5 y=2.0 vert   TV=1.9375e-02  TV/bound=0.164  tail_ok=True
+a=0.5 H=  16 z=0.5 y=2.0 horiz  TV=1.5231e-02  TV/bound=0.129  tail_ok=True
+a=0.5 H=  16 z=1.0 y=3.0 vert   TV=6.3366e-02  TV/bound=0.172  tail_ok=True
+a=0.5 H=  16 z=1.0 y=3.0 horiz  TV=3.6175e-02  TV/bound=0.098  tail_ok=True
+a=0.5 H=  16 z=2.0 y=2.5 vert   TV=1.8370e-01  TV/bound=0.236  tail_ok=True
+a=0.5 H=  16 z=2.0 y=2.5 horiz  TV=9.7351e-02  TV/bound=0.125  tail_ok=True
+a=1.0 H=   4 z=0.1 y=0.3 vert   TV=9.4513e-04  TV/bound=0.104  tail_ok=True
+a=1.0 H=   4 z=0.1 y=0.3 horiz  TV=2.9638e-03  TV/bound=0.328  tail_ok=True
+a=1.0 H=   4 z=0.5 y=0.5 vert   TV=1.9709e-02  TV/bound=0.079  tail_ok=True
+a=1.0 H=   4 z=0.5 y=0.5 horiz  TV=4.4656e-02  TV/bound=0.179  tail_ok=True
+a=1.0 H=   4 z=0.5 y=2.0 vert   TV=2.2588e-02  TV/bound=0.191  tail_ok=True
+a=1.0 H=   4 z=0.5 y=2.0 horiz  TV=1.5148e-02  TV/bound=0.128  tail_ok=True
+a=1.0 H=   4 z=1.0 y=3.0 vert   TV=2.5565e-02  TV/bound=0.069  tail_ok=True
+a=1.0 H=   4 z=1.0 y=3.0 horiz  TV=4.1765e-02  TV/bound=0.114  tail_ok=True
+a=1.0 H=   4 z=2.0 y=2.5 vert   TV=1.2086e-01  TV/bound=0.155  tail_ok=True
+a=1.0 H=   4 z=2.0 y=2.5 horiz  TV=8.6680e-02  TV/bound=0.111  tail_ok=True
+a=1.0 H=  16 z=0.1 y=0.3 vert   TV=9.5168e-04  TV/bound=0.105  tail_ok=True
+a=1.0 H=  16 z=0.1 y=0.3 horiz  TV=3.0045e-03  TV/bound=0.332  tail_ok=True
+a=1.0 H=  16 z=0.5 y=0.5 vert   TV=2.0072e-02  TV/bound=0.080  tail_ok=True
+a=1.0 H=  16 z=0.5 y=0.5 horiz  TV=4.5983e-02  TV/bound=0.184  tail_ok=True
+a=1.0 H=  16 z=0.5 y=2.0 vert   TV=2.6589e-02  TV/bound=0.225  tail_ok=True
+a=1.0 H=  16 z=0.5 y=2.0 horiz  TV=1.4966e-02  TV/bound=0.127  tail_ok=True
+a=1.0 H=  16 z=1.0 y=3.0 vert   TV=5.1133e-02  TV/bound=0.139  tail_ok=True
+a=1.0 H=  16 z=1.0 y=3.0 horiz  TV=3.1651e-02  TV/bound=0.086  tail_ok=True
+a=1.0 H=  16 z=2.0 y=2.5 vert   TV=1.8440e-01  TV/bound=0.237  tail_ok=True
+a=1.0 H=  16 z=2.0 y=2.5 horiz  TV=6.0272e-02  TV/bound=0.077  tail_ok=True
+a=2.0 H=   4 z=0.1 y=0.3 vert   TV=2.7249e-03  TV/bound=0.301  tail_ok=True
+a=2.0 H=   4 z=0.1 y=0.3 horiz  TV=3.7913e-03  TV/bound=0.419  tail_ok=True
+a=2.0 H=   4 z=0.5 y=0.5 vert   TV=4.0403e-02  TV/bound=0.162  tail_ok=True
+a=2.0 H=   4 z=0.5 y=0.5 horiz  TV=3.3826e-02  TV/bound=0.135  tail_ok=True
+a=2.0 H=   4 z=0.5 y=2.0 vert   TV=1.3023e-02  TV/bound=0.110  tail_ok=True
+a=2.0 H=   4 z=0.5 y=2.0 horiz  TV=9.4671e-03  TV/bound=0.080  tail_ok=True
+a=2.0 H=   4 z=1.0 y=3.0 vert   TV=8.8373e-03  TV/bound=0.024  tail_ok=True
+a=2.0 H=   4 z=1.0 y=3.0 horiz  TV=8.7272e-03  TV/bound=0.024  tail_ok=True
+a=2.0 H=   4 z=2.0 y=2.5 vert   TV=8.7571e-02  TV/bound=0.112  tail_ok=True
+a=2.0 H=   4 z=2.0 y=2.5 horiz  TV=4.7960e-02  TV/bound=0.062  tail_ok=True
+a=2.0 H=  16 z=0.1 y=0.3 vert   TV=2.7250e-03  TV/bound=0.301  tail_ok=True
+a=2.0 H=  16 z=0.1 y=0.3 horiz  TV=3.7915e-03  TV/bound=0.419  tail_ok=True
+a=2.0 H=  16 z=0.5 y=0.5 vert   TV=4.0407e-02  TV/bound=0.162  tail_ok=True
+a=2.0 H=  16 z=0.5 y=0.5 horiz  TV=3.3832e-02  TV/bound=0.135  tail_ok=True
+a=2.0 H=  16 z=0.5 y=2.0 vert   TV=1.3102e-02  TV/bound=0.111  tail_ok=True
+a=2.0 H=  16 z=0.5 y=2.0 horiz  TV=9.4129e-03  TV/bound=0.080  tail_ok=True
+a=2.0 H=  16 z=1.0 y=3.0 vert   TV=1.0063e-02  TV/bound=0.027  tail_ok=True
+a=2.0 H=  16 z=1.0 y=3.0 horiz  TV=7.9835e-03  TV/bound=0.022  tail_ok=True
+a=2.0 H=  16 z=2.0 y=2.5 vert   TV=9.1195e-02  TV/bound=0.117  tail_ok=True
+a=2.0 H=  16 z=2.0 y=2.5 horiz  TV=4.5355e-02  TV/bound=0.058  tail_ok=True
+largest ratio TV / [min(z^2,1) e^{-|z-y|/2}] = 0.419 over 60 samples
+ALL KERNEL CHECKS PASSED
+     1078.33 real      1074.28 user         2.20 sys
+            20086784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                1844  page reclaims
+                  77  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+               45725  involuntary context switches
+      13515045040935  instructions retired
+       3728580820314  cycles elapsed
+            12583440  peak memory footprint

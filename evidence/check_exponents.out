@@ -1,0 +1,5 @@
+Theorem 1: low term -> R^1/4, thermal -> R^1/3 (times log^1/6), inertial -> (R/P)^1/2: OK
+Corollary 4: low term = 8 eps N C, K delta = 4 eps N/sqrt(R): OK
+Theorem 10: K = R^3/10, threshold R^2/5, window [R^1/4, R^1/2] at N ~ sqrt R, free-fall form: OK
+Theorem 11: a ~ B ~ k^2 ~ R^1/2, Q ~ R^1/2, defect R^7/8 (vs viscous, buoyancy R^3/4), order-zero R^5/4, P = inf normalised defect R^-1/4: OK
+ALL EXPONENT CHECKS PASSED
